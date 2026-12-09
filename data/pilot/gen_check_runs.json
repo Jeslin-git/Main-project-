@@ -1,0 +1,570 @@
+[
+  {
+    "id": "A_100_0000",
+    "n_people": 3,
+    "n_extra": 8,
+    "time_zones": false,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a valid 2-hour meeting time for Fay, Dev, and Eli, we need to evaluate the constraints for each participant and the room availability.\n\n1. **Fay's Availability & Constraints:**\n   - Available: 10:00 - 12:00\n   - Cannot start before 10:00 and cannot end after 12:00.\n   - Therefore, Fay is *only* available for the exact time slot: **10:00 - 12:00**.\n\n2. **Meeting Length:**\n   - The meeting must be 2 hours long.\n\n3. **Checking Fay's Slot (10:00 - 12:00) against other constraints:**\n   - **Dev:** Available 7:00 - 14:00. Cannot attend between 9:00 and 10:00 or start before 9:00. Dev is fully available from 10:00 to 12:00.\n   - **Eli:** Available 10:00 - 13:00. Cannot attend between 8:00 and 10:00. Eli is fully available from 10:00 to 12:00.\n   - **Room Availability:** Free from 8:00 to 10:00 and from 11:00 to 12:00. \n     - The room is *not* free from 10:00 to 11:00 (since it is only free 8:00-10:00 and 11:00-12:00). \n     - Therefore, the room cannot accommodate the full 10:00 - 12:00 meeting because it is occupied between 10:00 and 11:00.\n\nLet's check other potential slots:\n- Can the meeting start at any other time? \n  - Fay is strictly limited to 10:00 - 12:00. Since a 2-hour meeting requires the entire 10:00 - 12:00 window, and the room is unavailable from 10:00 to 11:00, no other start time can work for all participants while meeting the duration and room constraints.\n\nThus, no valid 2-hour meeting slot exists.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0001",
+    "n_people": 4,
+    "n_extra": 4,
+    "time_zones": false,
+    "negation": false,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 9
+      }
+    ],
+    "output": "To find a 2-hour meeting slot that works for Hana, Eli, Cara, and Ben, let's analyze their availability and constraints:\n\n1. **Hana:**\n   - Available: 7:00 - 12:00\n   - Other: Call from 14:00 to 15:00 (does not affect morning availability)\n\n2. **Eli:**\n   - Available: 9:00 - 13:00\n\n3. **Cara:**\n   - Available: 9:00 - 11:00\n   - Constraint: Can only start meetings from 8:00 onward (already satisfied by her 9:00 start time).\n\n4. **Ben:**\n   - Available: 8:00 - 13:00\n   - Other: Call from 6:00 to 7:00 (irrelevant)\n   - Other: Call from 12:00 to 14:00 (restricts availability to before 12:00)\n\nNow, let's find the overlapping availability (the intersection of all participants' schedules):\n- Hana: 7:00 - 12:00\n- Eli: 9:00 - 13:00\n- Cara: 9:00 - 11:00\n- Ben: 8:00 - 13:00 (effectively restricted to ending by 12:00 due to his call)\n\nThe overlapping window for all four participants is from **9:00 to 11:00**.\n\nSince this window is exactly 2 hours long, the meeting must be scheduled from 9:00 to 11:00.\n\nANSWER: 9",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0002",
+    "n_people": 2,
+    "n_extra": 1,
+    "time_zones": false,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 15
+      },
+      {
+        "m": 17
+      }
+    ],
+    "output": "To find a 1-hour meeting time that works for Eli, Ana, and the meeting room, let's look at the available time slots for each:\n\n* **Eli's availability:** 15:00 to 19:00\n* **Ana's availability:** 12:00 to 19:00\n* **Room's availability:** 14:00 to 16:00 and 17:00 to 18:00\n\nTo find the overlap where all three are available:\n1. Between 14:00 and 16:00:\n   - Ana is available.\n   - Eli is available starting at 15:00.\n   - The room is available until 16:00.\n   - Therefore, the overlapping slot is from **15:00 to 16:00** (1 hour).\n\n2. Between 17:00 and 18:00:\n   - Ana and Eli are both available.\n   - The room is available.\n   - Therefore, the overlapping slot is from **17:00 to 18:00** (1 hour).\n\nBoth 15:00 and 17:00 are valid start hours. Choosing the first available option:\n\nANSWER: 15",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0003",
+    "n_people": 8,
+    "n_extra": 7,
+    "time_zones": false,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 13
+      }
+    ],
+    "output": "To find a suitable 2-hour meeting slot for all 8 participants (Gus, Hana, Cara, Ana, Ben, Eli, Fay, and Dev), let's analyze the availability and constraints:\n\n1. **Duration:** 2 hours.\n2. **Participant Availability:**\n   - Gus: 13:00 - 17:00 (also unavailable 17:00 - 19:00)\n   - Hana: 11:00 - 15:00\n   - Cara: 13:00 - 17:00\n   - Ana: 12:00 - 18:00 (Constraint: cannot start before 13:00 $\\rightarrow$ effective availability for Ana is 13:00 - 18:00)\n   - Ben: 13:00 - 15:00\n   - Eli: 12:00 - 17:00\n   - Fay: 13:00 - 15:00 (already within 13:00-15:00)\n   - Dev: 11:00 - 17:00 (Constraint: cannot attend between 15:00 and 17:00 $\\rightarrow$ available 11:00-15:00)\n\n3. **Combined Availability Intersection:**\n   - Gus: 13:00 - 17:00\n   - Hana: 11:00 - 15:00\n   - Cara: 13:00 - 17:00\n   - Ana: 13:00 - 18:00\n   - Ben: 13:00 - 15:00\n   - Eli: 12:00 - 17:00\n   - Fay: 13:00 - 15:00\n   - Dev: 11:00 - 15:00 (due to 15:00-17:00 absence)\n\n   Looking at the strictest overlapping window for all participants, Ben, Fay, and Dev are only available up to 15:00, while Gus, Cara, and Ana cannot start before 13:00. \n   Therefore, the only possible time slot where everyone is available is **13:00 to 15:00**.\n\n4. **Additional Constraints Check:**\n   - Meeting room is free from 13:00 to 15:00 (Matches!).\n   - Meeting cannot run past 15:00 unless it starts at or after 13:00 (Starts at 13:00, ends at 15:00, which is valid).\n\nThus, the 2-hour meeting must be scheduled from 13:00 to 15:00.\n\nANSWER: 13",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0004",
+    "n_people": 2,
+    "n_extra": 8,
+    "time_zones": false,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a valid 2-hour meeting slot for Ben and Fay, let's evaluate the constraints for both participants, the room availability, and the specific rules:\n\n1. **Duration:** 2 hours.\n2. **Ben's Availability:** 8:00-12:00, but unavailable from 9:00 to 10:00. \n   - This splits Ben's available times into: **8:00-9:00** and **10:00-12:00**.\n3. **Fay's Availability & Constraints:**\n   - Available generally: 9:00-13:00.\n   - Cannot attend between 9:00 and 10:00.\n   - Cannot attend between 15:00 and 17:00.\n   - Cannot attend a meeting that starts before 11:00.\n   - Cannot be in a meeting that ends after 14:00.\n   - Combining Fay's rules (specifically \"cannot start before 11:00\" and available 9:00-13:00), Fay's possible start times must be **from 11:00 to 11:00** (since a 2-hour meeting starting at 11:00 ends at 13:00, which is within her 13:00 limit and does not end after 14:00).\n4. **Room Availability:** 9:00-13:00 and 15:00-16:00.\n5. **Additional Rule:** A meeting may not run past 12:00 unless it starts at or after 10:00.\n\nLet's test Fay's valid start time of **11:00**:\n- **Start time:** 11:00, **End time:** 13:00.\n- **Ben:** Available from 10:00 to 12:00, so Ben is **not** available at 12:00-13:00. (Ben's availability ends at 12:00).\n- Since Ben is only available until 12:00, a meeting starting at 11:00 would end at 13:00, which conflicts with Ben's schedule (he is unavailable after 12:00).\n\nLet's check if there are any other possible overlapping windows:\n- Ben's slots: 8:00-9:00 (1 hour, too short for a 2-hour meeting) and 10:00-12:00.\n- Fay's slot: Must start at or after 11:00.\n- Therefore, the only potential 2-hour window where both could theoretically overlap starts at 11:00 and ends at 13:00. However, Ben is only available until 12:00.\n- If the meeting starts at 10:00 (to fit Ben's 10:00-12:00 slot), it violates Fay's constraint that she cannot start a meeting before 11:00.\n\nSince there is no 2-hour slot that satisfies all constraints for both Ben and Fay simultaneously, no valid slot exists.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0005",
+    "n_people": 4,
+    "n_extra": 2,
+    "time_zones": false,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 9
+      },
+      {
+        "m": 10
+      }
+    ],
+    "output": "To find a 1-hour meeting slot for Dev, Fay, Hana, and Ana, let's first determine the available time for each participant by finding the intersection of their schedules:\n\n* **Dev:** 8:00 - 12:00\n* **Fay:** 8:00 - 13:00\n* **Hana:** 9:00 - 11:00\n* **Ana:** 7:00 - 11:00\n\nThe overlapping window where **all four** participants are available is **9:00 to 11:00**.\n\nNext, let's check the additional constraints:\n1. \"A meeting may not run past 12:00 unless it starts at or after 10:00.\"\n   - Since our available window is 9:00 to 11:00, any meeting scheduled within this window will end by 11:00 (which does not run past 12:00, so this rule is satisfied).\n2. \"Dev is unavailable from 13:00 to 14:00.\"\n   - Dev is already unavailable after 12:00, so this constraint is naturally respected.\n\nWithin the common availability window of 9:00 to 11:00, a 1-hour meeting can be scheduled starting at either 9:00 or 10:00. However, Hana is only available until 11:00, meaning the latest a 1-hour meeting can start is **10:00** (ending at 11:00). \n\nANSWER: 10",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0006",
+    "n_people": 2,
+    "n_extra": 7,
+    "time_zones": true,
+    "negation": false,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a suitable 2-hour meeting slot for Cara and Ben, let's analyze the constraints in Moscow time (UTC+3) and then convert the result to London time (UTC+0, which is 3 hours behind Moscow).\n\n**1. Cara's availability (Moscow, UTC+3):**\n* General availability: 10:00 - 17:00\n* Must leave by 16:00\n* Call from 16:00 to 17:00\n* *Effective availability for Cara:* 10:00 - 16:00\n\n**2. Ben's availability (Moscow, UTC+3):**\n* General availability: 9:00 - 16:00\n* Can only start from 11:00 onward\n* Must leave by 16:00\n* Calls: 13:00 - 15:00 (and mentioned 15:00 - 16:00, which restricts him until 16:00 anyway)\n* *Effective availability for Ben:* 11:00 - 13:00 (since he has a call from 13:00 to 15:00 and must leave by 16:00).\n\n**3. Overlapping availability for Cara and Ben (Moscow time):**\n* Cara: 10:00 - 16:00\n* Ben: 11:00 - 13:00 (blocked 13:00-15:00)\n* *Intersection:* 11:00 - 13:00. \n* A 2-hour meeting in this window must be from **11:00 to 13:00 Moscow time**.\n\n**4. Check Meeting Room availability (London time, UTC+0):**\n* Room free slots: 9:00 - 11:00 and 14:00 - 16:00 London time.\n* Convert the proposed meeting time (11:00 - 13:00 Moscow time) to London time (subtract 3 hours):\n  * 11:00 Moscow = 08:00 London\n  * 13:00 Moscow = 10:00 London\n* The meeting in London time would be **08:00 to 10:00**.\n* Check against room availability: The room is free from 9:00 to 11:00 London time. The slot 08:00-10:00 overlaps with the room only from 09:00 to 10:00 (only 1 hour, but we need 2 hours).\n\nLet's re-examine the room availability and other potential slots:\n* Ben's other free windows after his call: 15:00 - 16:00 Moscow time (only 1 hour, too short for a 2-hour meeting).\n* Therefore, the only possible 2-hour window for both participants is 11:00 - 13:00 Moscow time (08:00 - 10:00 London time).\n* However, the room is only free from 09:00 to 11:00 London time and 14:00 to 16:00 London time.\n* For the 11:00 - 13:00 Moscow time slot (08:00 - 10:00 London time), the room is *not* free from 08:00 to 09:00 London time.\n* Let's check if any other slot works:\n  * Can they meet 14:00 - 16:00 Moscow time?\n    * Moscow 14:00 - 16:00 = London 11:00 - 13:00 (Room is NOT free here, room is free 9-11 and 14-16 London time).\n    * Ben has a call from 13:00 to 15:00 Moscow time, so Ben is not available at 14:00 Moscow time.\n  * Can they meet when the room is free in London (14:00 - 16:00 London time = 17:00 - 19:00 Moscow time)?\n    * Cara must leave by 16:00 Moscow time and has a call 16:00-17:00.\n    * Ben must leave by 16:00 Moscow time.\n    * So neither is available at 17:00 - 19:00 Moscow time.\n\nSince no 2-hour slot satisfies all participant constraints and room availability simultaneously, no valid slot exists.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0007",
+    "n_people": 6,
+    "n_extra": 4,
+    "time_zones": true,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a suitable 1-hour meeting time for all participants, let's first convert everyone's availability into London time (UTC+0):\n\n1. **Eli** (London, UTC+0): \n   * Available: 13:00 \u2013 17:00\n\n2. **Gus** (Moscow, UTC+3, which is UTC+3): \n   * Available: 15:00 \u2013 19:00 local = **12:00 \u2013 16:00 London**\n\n3. **Dev** (New York, UTC-5, which is UTC-5): \n   * Available: 6:00 \u2013 13:00 local = **11:00 \u2013 18:00 London**\n   * *Constraint*: Dev cannot attend between 13:00 and 14:00 local time = **18:00 \u2013 19:00 London** (not an issue since max availability ends at 18:00 London).\n\n4. **Ben** (Dubai, UTC+4, which is UTC+4): \n   * Available: 18:00 \u2013 19:00 local = **14:00 \u2013 15:00 London**\n   * *Constraint*: Ben cannot attend a meeting that starts *before* 20:00 local time (**16:00 London**). Since his availability is only 18:00\u201319:00 local, this directly conflicts with his availability constraint (he is available only at 14:00\u201315:00 London, but is only allowed to attend if starting at/after 16:00 London). Therefore, Ben has a contradiction or cannot attend any overlapping slot. Let's re-verify: Ben's available local time is 18:00-19:00 (14:00-15:00 London). But the rule says \"Ben cannot attend a meeting that starts before 20:00 local time (16:00 London)\". Thus, Ben cannot attend *any* time he is otherwise available. \n\nWait, let's re-read carefully: \"Ben cannot attend a meeting that starts before 20:00 local time.\" But Ben is only available 18:00-19:00 local time. This means Ben's availability and his constraint are mutually exclusive, so Ben can never attend. \n\nLet's check if \"none\" is the answer:\nSince Ben has no valid times where his availability (18:00-19:00 local) overlaps with his allowed start time (>= 20:00 local), there is no possible time for all six people to meet.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0008",
+    "n_people": 8,
+    "n_extra": 4,
+    "time_zones": false,
+    "negation": false,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 12
+      }
+    ],
+    "output": "To find a 1-hour meeting time that works for all participants and the meeting room, let's analyze the availability for each person and the room:\n\n1. **Individual Availability:**\n   - Hana: 9:00 - 16:00\n   - Cara: 11:00 - 16:00\n   - Ana: 11:00 - 14:00 (has a call from 13:00 to 14:00, so effectively available **11:00 - 13:00**)\n   - Gus: 10:00 - 16:00\n   - Dev: 12:00 - 13:00\n   - Fay: 9:00 - 13:00\n   - Ben: 11:00 - 14:00 (can only start from 11:00 onward, has a call from 13:00 to 14:00, so effectively available **11:00 - 13:00**)\n   - Eli: 11:00 - 16:00\n\n2. **Common Availability (Intersection of all participants):**\n   - The most restrictive constraints come from Ana, Dev, Fay, and Ben.\n   - Dev is available only from 12:00 to 13:00.\n   - Fay is available until 13:00.\n   - Ana and Ben are available starting at 11:00, but have calls starting at 13:00.\n   - Therefore, the only time window when **everyone** is simultaneously available is **12:00 to 13:00**.\n\n3. **Meeting Room Availability:**\n   - The room is free from 11:00 to 13:00 and from 15:00 to 18:00.\n   - The 12:00 to 13:00 slot falls entirely within the 11:00 to 13:00 room availability window.\n\nThus, the 1-hour meeting can be scheduled from 12:00 to 13:00.\n\nANSWER: 12",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0009",
+    "n_people": 6,
+    "n_extra": 9,
+    "time_zones": false,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a suitable 2-hour meeting slot for all attendees (Gus, Cara, Ana, Dev, Ben, and Eli), let's evaluate the availability and constraints for each person and the room:\n\n1. **Gus:** Available 13:00-16:00, but cannot end after 12:00. Wait, 13:00-16:00 contradicts \"cannot end after 12:00\"? Let's re-read: \"Gus is available 13:00-16:00. ... Gus cannot be in a meeting that ends after 12:00.\" This is a contradiction for the afternoon slot. Let's check other times for Gus. Is there any other availability for Gus? The prompt says \"Gus is available 13:00-16:00.\" and \"Gus cannot be in a meeting that ends after 12:00.\" \n\nWait, let's check if *any* time satisfies all constraints simultaneously:\n- **Meeting Room:** 8:00\u201312:00 or 13:00\u201316:00.\n- **Ana:** Available 6:00\u201313:00, but cannot end after 12:00. Therefore, Ana can only attend meetings that end by 12:00. Since the meeting is 2 hours long, Ana's latest possible meeting is 10:00\u201312:00.\n- **Dev:** Available 6:00\u201312:00. Dev also requires the meeting to end by 12:00 at the latest (so 10:00\u201312:00 latest).\n- **Gus:** Available 13:00\u201316:00, BUT also \"Gus cannot be in a meeting that ends after 12:00.\" This means Gus can *only* be in a meeting ending by 12:00, but his only stated availability is 13:00\u201316:00. This leaves Gus with no overlapping valid times unless 13:00-16:00 is a typo or there's an incompatibility. \n- Even if Gus could do morning: morning room slots are 8:00\u201312:00. \n  - Eli: available 7:00\u201311:00, but cannot start before 9:00. So Eli is available 9:00\u201311:00.\n  - For Eli to attend a 2-hour meeting, it must be 9:00\u201311:00.\n  - Let's check 9:00\u201311:00 for everyone:\n    - Room: Free 8:00\u201312:00 (Valid)\n    - Eli: Available 9:00\u201311:00 (Valid, starts at 9:00, ends at 11:00)\n    - Ana: Available up to 13:00, must end by 12:00 (Valid, ends at 11:00)\n    - Dev: Available up to 12:00 (Valid, ends at 11:00)\n    - Ben: Available 6:00\u201313:00 (Valid)\n    - Cara: Available 7:00\u201314:00, cannot start before 8:00 (Valid for 9:00 start)\n    - Gus: Available 13:00\u201316:00, and cannot end after 12:00. Since Gus is *only* available 13:00\u201316:00, he is **not** available during 9:00\u201311:00.\n\nBecause Gus's availability (13:00-16:00) directly conflicts with his constraint (cannot end after 12:00), or with the morning slots where everyone else can meet, there is no single time slot where all constraints for all participants and the room can be simultaneously satisfied.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0010",
+    "n_people": 2,
+    "n_extra": 7,
+    "time_zones": false,
+    "negation": false,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 16
+      }
+    ],
+    "output": "To find the appropriate 2-hour meeting time for Eli and Hana, let's analyze the constraints for each participant, the meeting room availability, and the duration of the meeting.\n\n1. **Eli's Availability & Constraints:**\n   * Available: 15:00 - 20:00\n   * Can only start meetings from 13:00 onward (which is satisfied by 15:00 onward).\n   * Call: 14:00 - 16:00 (Though already outside 15:00-20:00, this reinforces Eli is busy earlier).\n   * Effective Eli availability: **15:00 - 20:00**\n\n2. **Hana's Availability & Constraints:**\n   * Available: 14:00 - 19:00\n   * Must leave by: 18:00 (so available until 18:00).\n   * Calls: 14:00 - 15:00 and 14:00 - 16:00 (overlaps with the early part, making Hana available from 16:00 onward based on the later call). Wait, let's re-verify Hana's window: Hana is available 14:00-19:00, but has a call from 14:00 to 16:00. Therefore, Hana is free from 16:00 to 19:00. Additionally, Hana must leave by 18:00.\n   * Effective Hana availability: **16:00 - 18:00**\n\n3. **Meeting Room Availability:**\n   * Free: 15:00 - 19:00 and 22:00 - 24:00.\n   * Effective room availability for the overlapping time: **15:00 - 19:00**\n\n4. **Combined Overlap:**\n   * Eli: 15:00 - 20:00\n   * Hana: 16:00 - 18:00\n   * Room: 15:00 - 19:00\n   * The overlapping time where all three conditions are met is **16:00 - 18:00**.\n\nSince a 2-hour meeting is required, the only possible slot that fits the exact 2-hour window from 16:00 to 18:00 is:\nStart: 16:00, End: 18:00.\n\nANSWER: 16",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0011",
+    "n_people": 6,
+    "n_extra": 6,
+    "time_zones": false,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a valid 1-hour meeting slot for Ana, Fay, Dev, Hana, Cara, and Ben, let's analyze the availability and constraints for each person and resource:\n\n1. **Individual Availabilities:**\n   * **Ana:** 16:00 \u2013 17:00\n   * **Fay:** 13:00 \u2013 20:00\n   * **Dev:** 14:00 \u2013 18:00, but *cannot attend a meeting that starts before 17:00* -> Dev's effective availability for a 1-hour meeting is 17:00 \u2013 18:00 (since the meeting must be 1 hour). Wait, let's check Dev: \"Dev cannot attend a meeting that starts before 17:00.\" Since the meeting must end by 17:00 based on Ana's schedule (16:00-17:00), Dev cannot attend *any* meeting with Ana because Ana is only free until 17:00, meaning any meeting with Ana must start at 16:00.\n\nLet's re-verify Ana's availability: Ana is *only* available from 16:00 to 17:00. \nSince all named participants (Ana, Fay, Dev, Hana, Cara, Ben) must attend the meeting, let's check if there is any overlapping time where *everyone* is available:\n\n* Ana is available: 16:00 \u2013 17:00.\n* Therefore, the meeting *must* be scheduled from 16:00 to 17:00 (as this is the only time Ana is available, and it is a 1-hour meeting).\n* Now let's check if Dev can attend a meeting at 16:00: Dev cannot attend a meeting that starts before 17:00. Since 16:00 is before 17:00, Dev **cannot** attend this meeting.\n\nSince Dev cannot attend the only possible time slot when Ana is available, it is impossible to schedule a meeting for all of them.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0012",
+    "n_people": 8,
+    "n_extra": 7,
+    "time_zones": true,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a suitable 2-hour meeting slot for all 8 participants, let's first convert everyone's availability and constraints into London time (UTC+0).\n\n**Timezone offsets relative to London (UTC+0):**\n*   **London (Ben):** UTC+0\n*   **New York (Cara, Ana, Eli):** UTC-5 (5 hours behind London)\n*   **Lisbon (Gus, Dev):** UTC+0 (Same as London)\n*   **Berlin (Hana):** UTC+1 (1 hour ahead of London)\n*   **Sao Paulo (Fay):** UTC-3 (3 hours behind London)\n\n**Participant Availability & Constraints in London Time (UTC+0):**\n\n1.  **Cara (NY, UTC-5):** Available 7:00\u201315:00 local $\\rightarrow$ **12:00\u201320:00 London time**\n2.  **Gus (Lisbon, UTC+0):** Available 12:00\u201319:00 local $\\rightarrow$ 12:00\u201319:00, minus unavailable 15:00\u201317:00 and 17:00\u201319:00 (meaning unavailable 15:00\u201319:00) $\\rightarrow$ **12:00\u201315:00 London time**\n3.  **Dev (Lisbon, UTC+0):** Available 12:00\u201317:00 local $\\rightarrow$ **12:00\u201317:00 London time**\n4.  **Ana (NY, UTC-5):** Available 8:00\u201314:00 local $\\rightarrow$ **13:00\u201319:00 London time**\n5.  **Ben (London, UTC+0):** Available 12:00\u201318:00 local, but *cannot* start before 13:00 local $\\rightarrow$ **13:00\u201318:00 London time**\n6.  **Eli (NY, UTC-5):** Available 10:00\u201313:00 local $\\rightarrow$ **15:00\u201318:00 London time**\n7.  **Hana (Berlin, UTC+1):** Available 19:00\u201323:00 local, but unavailable 20:00\u201321:00 local $\\rightarrow$ 18:00\u201322:00 London time, minus 19:00\u201320:00 London time $\\rightarrow$ **18:00\u201319:00 and 20:00\u201322:00 London time**\n8.  **Fay (Sao Paulo, UTC-3):** Available 10:00\u201315:00 local, but unavailable 9:00\u201310:00 and 10:00\u201311:00 local $\\rightarrow$ 13:00\u201318:00 London time, minus 12:00\u201314:00 London time (since 9-11 local = 12-14 London) $\\rightarrow$ **14:00\u201318:00 London time**\n\n**General Rule:**\n*   A meeting may not run past 18:00 unless it starts at or after 15:00 London time.\n\n**Finding the Intersection:**\nLet's check the crucial restriction for **Eli**: Eli is only available 15:00\u201318:00 London time. \nSince we need a **2-hour meeting**, and Eli's window is exactly 3 hours (15:00 to 18:00), the meeting with Eli must start at **15:00** and end at **17:00** (or start at 16:00 and end at 18:00).\n\nLet's test the 15:00\u201317:00 London time slot against all participants:\n*   **Cara:** 12:00\u201320:00 (Available)\n*   **Gus:** 12:00\u201315:00 (Wait, Gus is unavailable from 15:00 to 19:00! Let's re-verify Gus: available 12:00-19:00, but unavailable 15:00-17:00 and 17:00-19:00. Therefore, Gus is *unavailable* at 15:00).\n\nWait, let's re-read Eli's availability: Eli is available 10:00-13:00 local time, which is 15:00-18:00 London time.\nAnd Gus is unavailable from 15:00 to 19:00. This means Gus and Eli have an overlap conflict at 15:00\u201318:00. \n\nLet's check if *any* 2-hour window works for all 8 people:\n*   For Eli: Must be within 15:00\u201318:00.\n*   For Gus: Must be before 15:00 (since unavailable 15:00\u201319:00).\n\nSince Eli cannot attend before 15:00 and Gus cannot attend at or after 15:00, there is **no** overlapping time where both Gus and Eli are available.\n\nTherefore, no valid slot exists.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0013",
+    "n_people": 5,
+    "n_extra": 7,
+    "time_zones": true,
+    "negation": false,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a 1-hour meeting time that satisfies all participants' availability, time zones, constraints, and room availability, let's analyze everyone's schedule converted into London time (UTC+0). Note that Berlin is UTC+1, so Berlin times are 1 hour ahead of London time (e.g., 8:00 Berlin = 7:00 London).\n\n**Participants and Constraints (all times in London time, UTC+0):**\n\n1. **Dev** (Lisbon, UTC+0): Available 10:00 \u2013 12:00.\n2. **Fay** (London, UTC+0): Available 10:00 \u2013 14:00. \n   - Constraint: Call from 9:00 to 11:00 (available from 11:00 onward).\n   - Constraint: Can only start meetings from 12:00 onward.\n   - *Fay's combined available start times:* 12:00 \u2013 13:00 (since it's a 1-hour meeting and she must finish by 14:00).\n3. **Cara** (Berlin, UTC+1 $\\rightarrow$ 7:00 \u2013 13:00 London): Available 8:00 \u2013 14:00 local $\\rightarrow$ 7:00 \u2013 13:00 London.\n   - Constraint: Must leave by 12:00 local $\\rightarrow$ 11:00 London.\n   - *Cara's combined available start times:* 7:00 \u2013 11:00 London.\n4. **Hana** (Berlin, UTC+1 $\\rightarrow$ 7:00 \u2013 12:00 London): Available 8:00 \u2013 13:00 local $\\rightarrow$ 7:00 \u2013 12:00 London.\n   - Constraint: Can only start meetings from 10:00 local $\\rightarrow$ 9:00 London onward.\n   - *Hana's combined available start times:* 9:00 \u2013 12:00 London.\n5. **Eli** (Berlin, UTC+1 $\\rightarrow$ 7:00 \u2013 14:00 London): Available 8:00 \u2013 15:00 local $\\rightarrow$ 7:00 \u2013 14:00 London.\n   - Constraint: Call from 10:00 to 11:00 local $\\rightarrow$ 9:00 to 10:00 London.\n   - Constraint: Can only start meetings from 11:00 local $\\rightarrow$ 10:00 London onward.\n   - *Eli's combined available start times:* 10:00 \u2013 14:00 London.\n6. **Meeting Room** (London time): Free from 9:00 to 10:00 and from 13:00 to 14:00.\n\n**Finding the Overlap:**\n\n- **Fay** can only start at **12:00 or later**.\n- **Cara** must finish by **11:00 London time** (must leave by 12:00 local).\n\nSince Fay cannot start before 12:00, but Cara must already be done by 11:00, there is a direct contradiction between Fay's availability constraint and Cara's departure time constraint. No single 1-hour time slot can satisfy both Fay starting at/after 12:00 and Cara leaving by 11:00.\n\nTherefore, no valid meeting slot exists.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0014",
+    "n_people": 5,
+    "n_extra": 5,
+    "time_zones": false,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a valid 2-hour meeting time for Dev, Cara, Eli, Gus, and Fay, let's analyze the availability and constraints for each participant and the room:\n\n1. **Availability of each person:**\n   - Dev: 11:00 - 14:00\n   - Cara: 11:00 - 16:00 (with constraint: cannot attend between 15:00 and 16:00, and cannot start before 11:00)\n   - Eli: 13:00 - 15:00\n   - Gus: 10:00 - 16:00\n   - Fay: 10:00 - 15:00 (cannot start before 10:00)\n\n2. **Common availability (intersection of all schedules):**\n   - Dev's latest end is 14:00. Eli's earliest start is 13:00. Therefore, the only possible 14-hour window for Dev and Eli to both attend is **13:00 - 14:00** (which is only 1 hour long). \n   - Since the meeting must be **2 hours long**, let's check if there is any overlapping 2-hour window where *all* attendees are free:\n     - Dev is free 11:00-14:00 (max end is 14:00).\n     - Eli is free 13:00-15:00 (min start is 13:00).\n     - To satisfy both Dev and Somali/Eli, a 2-hour meeting would have to start at 12:00 (to end at 14:00, but Eli isn't free at 12:00) or start at 13:00 (to end at 15:00, but Dev isn't free after 14:00).\n\nThus, there is no 2-hour time block where Dev and Eli are both available.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0015",
+    "n_people": 3,
+    "n_extra": 8,
+    "time_zones": true,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a valid 2-hour meeting slot for Cara (Lisbon, UTC+0), Ana (Cairo, UTC+2), and Ben (Cairo, UTC+2), let's evaluate the constraints for each participant in London time (UTC+0). Note that Cairo is UTC+2, so Cairo time is 2 hours ahead of London (UTC+0).\n\n**1. Participant Availability & Constraints (converted to London time / UTC+0):**\n\n*   **Cara (Lisbon, UTC+0):**\n    *   Available: 10:00\u201314:00 local time $\\rightarrow$ 10:00\u201314:00 UTC.\n    *   Unavailable: 09:00\u201311:00 $\\rightarrow$ (already outside her available window except 10:00\u201311:00).\n    *   Unavailable: 15:00\u201316:00 $\\rightarrow$ (outside her available window).\n    *   Cannot start *before* 12:00 local time $\\rightarrow$ Must start at $\\ge$ 12:00 UTC.\n    *   Cannot end *after* 13:00 local time $\\rightarrow$ Must end at $\\le$ 13:00 UTC.\n\n*   **Ana (Cairo, UTC+2 $\\rightarrow$ UTC = Cairo - 2 hours):**\n    *   Available: 10:00\u201316:00 local time $\\rightarrow$ 08:00\u201314:00 UTC.\n    *   Unavailable: 10:00\u201312:00 local time $\\rightarrow$ 08:00\u201310:00 UTC.\n    *   Unavailable: 10:00\u201311:00 local time $\\rightarrow$ 08:00\u201309:00 UTC.\n    *   Cannot start *before* 12:00 local time $\\rightarrow$ Must start at $\\ge$ 10:00 UTC.\n\n*   **Ben (Cairo, UTC+2 $\\rightarrow$ UTC = Cairo - 2 hours):**\n    *   Available: 13:00\u201315:00 local time $\\rightarrow$ 11:00\u201313:00 UTC.\n\n**2. Combining Constraints for a 2-hour Meeting:**\n\n*   **Cara's time limits:** Must start $\\ge$ 12:00 UTC and end $\\le$ 13:00 UTC.\n    *   This is a contradiction, because a meeting starting at or after 12:00 UTC and lasting 2 hours would end at 14:00 UTC or later, violating her rule to end by 13:00 UTC.\n    *   Let's re-check Cara's end constraint: \"Cara cannot be in a meeting that ends after 13:00 local time.\" Combined with \"cannot start before 12:00 local time\", a 2-hour meeting would need to be from 12:00 to 14:00, which ends at 14:00 (violating the end constraint). If it ends at 13:00, it would have to start at 11:00, but it cannot start before 12:00.\n\nThus, no valid 2-hour slot satisfies all of Cara's constraints simultaneously.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0016",
+    "n_people": 7,
+    "n_extra": 9,
+    "time_zones": false,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 10
+      }
+    ],
+    "output": "To find a 1-hour meeting slot for all participants (Eli, Gus, Fay, Ben, Ana, Cara, and Hana), let's determine each person's overall availability by combining their initial windows and constraints:\n\n1. **Eli:** Available 6:00-13:00, but cannot attend 13:00-14:00. (Available: 6:00-13:00)\n2. **Gus:** Available 9:00-12:00, but unavailable 8:00-10:00 and 6:00-8:00. Also cannot end after 11:00. \n   - Combining Gus: Available 10:00-11:00.\n3. **Fay:** Available 7:00-12:00, but cannot attend 8:00-9:00. \n   - Combining Fay: Available 7:00-8:00 and 9:00-12:00.\n4. **Ben:** Available 9:00-13:00, but cannot start before 8:00. \n   - Combining Ben: Available 9:00-13:00.\n5. **Ana:** Available 6:00-11:00, but cannot attend 12:00-14:00. \n   - Combining Ana: Available 6:00-11:00.\n6. **Cara:** Available 6:00-12:00, but unavailable 13:00-14:00. \n   - Combining Cara: Available 6:00-12:00.\n7. **Hana:** Available 7:00-12:00. \n\n**Condition on meeting time:**\n- A meeting may not run past 10:00 *unless* it starts at or after 9:00.\n- Since Gus's availability requires the meeting to be within 10:00-11:00, the meeting must start at 10:00 and end at 11:00. (This satisfies the condition since it doesn't run past 10:00, wait\u2014let's re-read: \"A meeting may not run past 10:00 unless it starts at or after 9:00.\" A meeting from 10:00 to 11:00 starts at or after 9:00, so running past 10:00 is allowed).\n\nLet's check everyone's availability for the **10:00 to 11:00** slot:\n- **Eli:** Available (6:00-13:00) - **Yes**\n- **Gus:** Available (10:00-11:00) - **Yes**\n- **Fay:** Available (9:00-12:00) - **Yes**\n- **Ben:** Available (9:00-13:00) - **Yes**\n- **Ana:** Available (6:00-11:00) - **Yes**\n- **Cara:** Available (6:00-12:00) - **Yes**\n- **Hana:** Available (7:00-12:00) - **Yes**\n\nAll participants are available during the 10:00 to 11:00 time slot, and all conditions are met.\n\nANSWER: 10",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0017",
+    "n_people": 7,
+    "n_extra": 10,
+    "time_zones": true,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find the 2-hour meeting slot that satisfies all participants' availability, time zones, and constraints, let's analyze the schedules and convert all times to London time (UTC+0).\n\n**Time Zone Offsets:**\n*   **Sao Paulo (Hana, Ana):** UTC-3 (London is 3 hours ahead of Sao Paulo)\n*   **London (Fay, Cara, Gus, Dev):** UTC+0\n*   **Moscow (Eli):** UTC+3 (London is 3 hours behind Moscow, meaning Moscow is 3 hours ahead of London)\n\n---\n\n### **1. Individual Availability in London Time (UTC+0)**\n\n*   **Hana (Sao Paulo, UTC-3):** \n    *   Local: 09:00 \u2013 14:00 \n    *   **London:** **12:00 \u2013 17:00**\n\n*   **Fay (London, UTC+0):** \n    *   Local: 10:00 \u2013 15:00\n    *   Unavailable: 16:00 \u2013 17:00 AND 16:00 \u2013 18:00 AND 09:00 \u2013 10:00\n    *   **London:** **10:00 \u2013 15:00** (Since 10:00-15:00 already avoids the other restricted windows).\n\n*   **Cara (London, UTC+0):** \n    *   Local: 12:00 \u2013 15:00\n    *   *Constraint:* Cannot start before 13:00 local time.\n    *   **London:** **13:00 \u2013 15:00**\n\n*   **Gus (London, UTC+0):** \n    *   Local: 12:00 \u2013 16:00\n    *   **London:** **12:00 \u2013 16:00**\n\n*   **Eli (Moscow, UTC+3):** \n    *   Local: 15:00 \u2013 17:00\n    *   *Constraint:* Cannot start before 13:00 local time (which is 10:00 London). Cannot end after 18:00 local time (which is 15:00 London).\n    *   **London:** **12:00 \u2013 14:00** (Local 15:00 = London 12:00; Local 17:00 = London 14:00).\n\n*   **Ana (Sao Paulo, UTC-3):** \n    *   Local: 08:00 \u2013 14:00\n    *   **London:** **11:00 \u2013 17:00**\n\n*   **Dev (London, UTC+0):** \n    *   Local: 10:00 \u2013 17:00\n    *   Unavailable: 11:00 \u2013 12:00 AND 12:00 \u2013 14:00 (Combined: unavailable 11:00 \u2013 14:00)\n    *   **London:** **10:00 \u2013 11:00** AND **14:00 \u2013 17:00**\n\n---\n\n### **2. Meeting Room Availability (London Time)**\n*   Free from **11:00 \u2013 14:00** and **16:00 \u2013 19:00** London time.\n\n---\n\n### **3. Additional Global Constraints**\n*   \"A meeting may not run past 14:00 unless it starts at or after 12:00 London time.\"\n\n---\n\n### **4. Finding the Intersection**\n\nLet's check the overlap of everyone's availability in **London Time**:\n*   Hana: 12:00 \u2013 17:00\n*   Fay: 10:00 \u2013 15:00\n*   Cara: 13:00 \u2013 15:00\n*   Gus: 12:00 \u2013 16:00\n*   Eli: 12:00 \u2013 14:00\n*   Ana: 11:00 \u2013 17:00\n*   Dev: 10:00\u201311:00, 14:00\u201317:00\n*   Room: 11:00\u201314:00, 16:00\u201319:00\n\nLet's look at the strict bottleneck for the upper bound: **Eli** is available only until **14:00 London time**.\nTherefore, any meeting must finish by 14:00 London time. Since it's a 2-hour meeting, it must **start at 12:00** and **end at 14:00**.\n\nLet's verify **12:00 \u2013 14:00** against all participants and constraints:\n1. **Hana:** Available (London 12:00\u201317:00) - **Yes**\n2. **Fay:** Available (London 10:00\u201315:00) - **Yes**\n3. **Cara:** Available from 13:00. *Constraint:* Cara cannot attend a meeting that starts before 13:00. -> **No** (Cara is not available at 12:00).\n\nLet's check if there are any other possible windows (e.g., afternoon):\n*   Eli must finish by 14:00. \n*   Cara cannot start before 13:00 (meaning the earliest Cara can do a 2-hour meeting is 13:00\u201315:00).\n*   However, Eli must finish by 14:00, so a 13:00\u201315:00 meeting would end at 15:00, violating Eli's constraint (must end by 14:00 London).\n\nSince Cara requires the meeting to start at or after 13:00, but Eli requires the meeting to end by 14:00, a 2-hour meeting is impossible because Cara and Eli's overlapping window does not permit a full 2 hours (Cara starts at 13:00, Eli ends at 14:00, leaving only 1 hour).\n\nThus, no valid 2-hour slot exists that satisfies all participants.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0018",
+    "n_people": 4,
+    "n_extra": 10,
+    "time_zones": false,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 13
+      }
+    ],
+    "output": "To find the 1-hour meeting time that works for everyone, let's analyze the availability and constraints for each participant and the room:\n\n1. **Eli's availability & constraints:**\n   - Available: 12:00-14:00 (also note: unavailable 12:00-13:00, cannot start before 11:00, unavailable 16:00-18:00, cannot end after 15:00).\n   - Effective window for Eli: **13:00-14:00**.\n\n2. **Dev's availability & constraints:**\n   - Available: 10:00-15:00 (cannot attend between 15:00-17:00, cannot start before 13:00).\n   - Effective window for Dev: **13:00-15:00**.\n\n3. **Fay's availability & constraints:**\n   - Available: 13:00-16:00 (cannot start before 13:00).\n   - Effective window for Fay: **13:00-16:00**.\n\n4. **Ben's availability & constraints:**\n   - Available: 13:00-15:00 (cannot end after 16:00).\n   - Effective window for Ben: **13:00-15:00**.\n\n5. **Meeting Room availability:**\n   - Free from 13:00 to 14:00 and 16:00 to 17:00.\n\n6. **General Rule:**\n   - May not run past 14:00 unless it starts at or after 13:00 (since 13:00-14:00 is available, this holds).\n\n**Intersection of all availabilities:**\n- Eli: 13:00-14:00\n- Dev: 13:00-15:00\n- Fay: 13:00-16:00\n- Ben: 13:00-15:00\n- Room: 13:00-14:00 (and 16:00-17:00, but Eli is unavailable then).\n\nThe only common 1-hour window where all participants and the room are simultaneously available is from **13:00 to 14:00**.\n\nANSWER: 13",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0019",
+    "n_people": 3,
+    "n_extra": 7,
+    "time_zones": true,
+    "negation": false,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a 1-hour meeting time that works for all participants, we need to convert all availability and constraints into a single time zone (let's use UTC+0 / London time).\n\n**Participants & Time Zones:**\n*   **Cara:** Cairo (UTC+2)\n*   **Hana:** New York (UTC-5)\n*   **Fay:** New York (UTC-5)\n\n**1. Cara (Cairo, UTC+2):**\n*   Available: 15:00 - 19:00 local time.\n*   In UTC+0: **13:00 - 17:00 UTC**.\n\n**2. Hana (New York, UTC-5):**\n*   Available: 7:00 - 10:00 local time.\n*   Constraint 1 (Start time): Only start meetings from 11:00 local time onward.\n*   *Conflict:* Hana is available 7:00-10:00, but can only start at 11:00+. These two constraints completely contradict each other, leaving **no overlapping availability** for Hana. Furthermore, Hana has calls from 8:00 to 10:00 local time.\n\nSince Hana has no valid times where her availability window, start time constraint, and calls do not conflict, no common meeting time can be scheduled.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0020",
+    "n_people": 7,
+    "n_extra": 2,
+    "time_zones": true,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 14
+      }
+    ],
+    "output": "To find a suitable 2-hour meeting time for all participants, let's convert everyone's availability into London time (UTC+0):\n\n1. **Fay** (London, UTC+0): 14:00 \u2013 17:00\n2. **Hana** (Cairo, UTC+2): 13:00 \u2013 19:00 local = **11:00 \u2013 17:00 London**\n3. **Dev** (Moscow, UTC+3): 17:00 \u2013 20:00 local = **14:00 \u2013 17:00 London**\n4. **Ana** (Moscow, UTC+3): 15:00 \u2013 19:00 local = **12:00 \u2013 16:00 London** (and cannot attend 19:00\u201321:00 local = 16:00\u201318:00 London)\n5. **Gus** (Cairo, UTC+2): 15:00 \u2013 19:00 local = **13:00 \u2013 17:00 London**\n6. **Ben** (Sao Paulo, UTC-3): 11:00 \u2013 15:00 local = **14:00 \u2013 18:00 London**\n7. **Eli** (Cairo, UTC+2): 14:00 \u2013 20:00 local = **12:00 \u2013 18:00 London**\n\nNow, let's find the overlapping availability for all 7 participants in London time:\n- Fay: 14:00 \u2013 17:00\n- Hana: 11:00 \u2013 17:00\n- Dev: 14:00 \u2013 17:00\n- Ana: 12:00 \u2013 16:00\n- Gus: 13:00 \u2013 17:00\n- Ben: 14:00 \u2013 18:00\n- Eli: 12:00 \u2013 18:00\n\nThe intersection of all these intervals is **14:00 to 16:00** London time.\n\nNext, let's check the condition: *\"A meeting may not run past 16:00 unless it starts at or after 14:00 London time.\"*\n- The slot 14:00 \u2013 16:00 starts at 14:00 London time (satisfying the \"at or after 14:00\" condition, and ending at 16:00 is also permitted).\n\nTherefore, a 2-hour meeting can be scheduled starting at 14:00 London time.\n\nANSWER: 14",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0021",
+    "n_people": 8,
+    "n_extra": 3,
+    "time_zones": false,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a common 2-hour meeting slot for all 8 participants (Hana, Fay, Gus, Eli, Cara, Ana, Dev, and Ben), let's determine the available time range for each person:\n\n1. **Hana:** 12:00 - 19:00\n2. **Fay:** 19:00 - 21:00\n3. **Gus:** 12:00 - 17:00\n4. **Eli:** 13:00 - 18:00 (Cannot attend 12:00-14:00, so effective availability is **14:00 - 18:00**)\n5. **Cara:** 13:00 - 20:00\n6. **Ana:** 15:00 - 19:00\n7. **Dev:** 13:00 - 17:00 (Unavailable 13:00-14:00, so effective availability is **14:00 - 17:00**)\n8. **Ben:** 13:00 - 19:00\n\nNow, let's find the intersection of all participants' available times:\n* Gus is available until **17:00**.\n* Dev is available until **17:00**.\n* Therefore, the latest the meeting can end is **17:00**.\n\nChecking the constraints for the period leading up to 17:00:\n* Eli and Dev are only available starting at **14:00**.\n* Ana is available starting at **15:00**.\n\nThus, the overlapping window where **all** participants are simultaneously available is from **15:00 to 17:00**. This is exactly 2 hours long.\n\nANSWER: 15",
+    "correct": false,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0022",
+    "n_people": 7,
+    "n_extra": 1,
+    "time_zones": true,
+    "negation": false,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 12
+      }
+    ],
+    "output": "To find a 1-hour meeting time that works for all participants, let's convert everyone's availability to a common timezone, London time (UTC+0).\n\n1. **Gus** (Sao Paulo, UTC-3): Available 7:00 - 13:00 local\n   - In London time (+3 hours): **10:00 - 16:00**\n\n2. **Eli** (Sao Paulo, UTC-3): Available 8:00 - 10:00 local\n   - In London time (+3 hours): **11:00 - 13:00**\n\n3. **Dev** (Lisbon, UTC+0): Available 12:00 - 13:00 local (plus has a call 15:00-17:00, but that's outside this window)\n   - In London time (+0 hours): **12:00 - 13:00**\n\n4. **Ben** (London, UTC+0): Available 12:00 - 14:00 local\n   - In London time (+0 hours): **12:00 - 14:00**\n\n5. **Ana** (London, UTC+0): Available 11:00 - 14:00 local\n   - In London time (+0 hours): **11:00 - 14:00**\n\n6. **Fay** (Dubai, UTC+4): Available 14:00 - 20:00 local\n   - In London time (-4 hours): **10:00 - 16:00**\n\n7. **Hana** (Dubai, UTC+4): Available 15:00 - 17:00 local\n   - In London time (-4 hours): **11:00 - 13:00**\n\nNow, let's find the intersection of all availability in London time:\n- Gus: 10:00 - 16:00\n- Eli: 11:00 - 13:00\n- Dev: 12:00 - 13:00\n- Ben: 12:00 - 14:00\n- Ana: 11:00 - 14:00\n- Fay: 10:00 - 16:00\n- Hana: 11:00 - 13:00\n\nThe overlapping window for all participants is from **12:00 to 13:00** London time.\n\nANSWER: 12",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0023",
+    "n_people": 3,
+    "n_extra": 6,
+    "time_zones": false,
+    "negation": false,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a valid 2-hour meeting slot, let's analyze the availability and constraints for all participants and the room:\n\n1. **Eli:**\n   * Available: 9:00 - 13:00\n   * Must leave by: 14:00 (already covered by 13:00)\n\n2. **Gus:**\n   * Available: 9:00 - 15:00\n   * Must leave by: 12:00\n   * Can only start meetings from 11:00 onward\n   * Has a call: 16:00 - 17:00 (irrelevant since he must leave by 12:00)\n\n3. **Cara:**\n   * Available: 9:00 - 16:00\n   * Must leave by: 13:00\n\n4. **Meeting Room:**\n   * Free: 11:00 - 14:00 and 17:00 - 19:00\n\nNow, let's determine the overlapping availability window for all participants and the room:\n* **Start time restriction:** Gus can only start from **11:00** onward, and the room is free starting at **11:00**. Eli, Gus, and Cara are all available at 11:00. So the earliest possible start is 11:00.\n* **End time restriction:** Gus must leave by **12:00**. \n\nTherefore, the only possible time window where everyone (including the room) is available is from **11:00 to 12:00**, which is a duration of 1 hour. \n\nSince the meeting must be **2 hours** long, there is no valid 2-hour slot available that satisfies all constraints.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0024",
+    "n_people": 3,
+    "n_extra": 9,
+    "time_zones": false,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a valid 2-hour meeting slot for Ben, Cara, and Ana, let's analyze the availability constraints for each participant and the meeting room:\n\n1. **Ben's Availability:**\n   - Available: 10:00 - 15:00\n\n2. **Cara's Availability:**\n   - Available: 8:00 - 13:00\n   - Constraint: Cannot start before 11:00.\n   - Constraint: Cannot end after 13:00.\n   - *Combining Cara's rules:* Cara is only available between **11:00 and 13:00**.\n\n3. **Ana's Availability:**\n   - Base availability: 8:00 - 14:00\n   - Unavailable: 8:00 - 9:00, 10:00 - 11:00, 10:00 - 12:00 (effectively unavailable from 10:00 to 12:00).\n   - *Combining Ana's rules:* Ana is available from 9:00 - 10:00 and from 12:00 - 14:00.\n\n4. **Meeting Room Availability:**\n   - Free: 10:00 - 13:00 and 15:00 - 18:00.\n\n5. **Overlap for All Participants (Ben, Cara, Ana):**\n   - Ben: 10:00 - 15:00\n   - Cara: 11:00 - 13:00\n   - Ana: 9:00-10:00 and 12:00-14:00\n\n   Let's look at Cara's strict window of 11:00 - 13:00:\n   - During 11:00 - 12:00: Ben is available, Cara is available, but **Ana is unavailable** (unavailable 10:00 - 12:00).\n   - During 12:00 - 13:00: Ben is available (10:00-15:00), Cara is available (11:00-13:00), and Ana is available (12:00-14:00). \n   - The overlap for all three participants is therefore **12:00 - 13:00**, which is only 1 hour long.\n\nWe need a **2-hour meeting**. Since the only common time all three are simultaneously available is 12:00 to 13:00 (1 hour), there is no 2-hour slot where everyone can attend while respecting all individual and room constraints.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0025",
+    "n_people": 8,
+    "n_extra": 4,
+    "time_zones": true,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a suitable 2-hour meeting time for all participants, let's first convert everyone's availability into **London time (UTC+0)**:\n\n1. **Fay (Berlin, UTC+1)**: 14:00\u201320:00 local $\\rightarrow$ **13:00\u201319:00 London time**\n2. **Hana (New York, UTC-5)**: \n   - Availability: 6:00\u201311:00 local $\\rightarrow$ **11:00\u201316:00 London time**\n   - Constraint: Cannot end after 13:00 local $\\rightarrow$ Must end by **18:00 London time**. Combined with availability, Hana is free **11:00\u201316:00 London time**.\n3. **Eli (Lisbon, UTC+0)**: \n   - Availability: 14:00\u201318:00 local $\\rightarrow$ **14:00\u201318:00 London time**\n   - Constraint: Unavailable 13:00\u201315:00 local $\\rightarrow$ Unavailable 13:00\u201315:00 London time. Eli is free **15:00\u201318:00 London time**.\n4. **Gus (London, UTC+0)**: 14:00\u201318:00 local $\\rightarrow$ **14:00\u201318:00 London time**\n5. **Ben (Sao Paulo, UTC-3)**: 11:00\u201316:00 local $\\rightarrow$ **14:00\u201319:00 London time**\n6. **Cara (Moscow, UTC+3)**: 17:00\u201319:00 local $\\rightarrow$ **14:00\u201316:00 London time**\n7. **Ana (London, UTC+0)**: \n   - Availability: 11:00\u201317:00 local $\\rightarrow$ **11:00\u201317:00 London time**\n   - Constraint: Unavailable 18:00\u201320:00 local (already outside her availability). Ana is free **11:00\u201317:00 London time**.\n8. **Dev (New York, UTC-5)**: 8:00\u201314:00 local $\\rightarrow$ **13:00\u201319:00 London time**\n\n9. **Meeting Room**: Free from **13:00 to 16:00** and from **18:00 to 19:00** London time.\n\nNow, let's find the overlapping window for all participants and the room for a 2-hour meeting:\n- **Fay**: 13:00\u201319:00\n- **Hana**: 11:00\u201316:00\n- **Eli**: 15:00\u201318:00\n- **Gus**: 14:00\u201318:00\n- **Ben**: 14:00\u201319:00\n- **Cara**: 14:00\u201316:00\n- **Ana**: 11:00\u201317:00\n- **Dev**: 13:00\u201319:00\n- **Room**: 13:00\u201316:00 or 18:00\u201319:00\n\nLet's check the intersection of everyone's availability:\n- **Start time**: The latest start among constraints is Eli (15:00). So everyone is available starting from 15:00.\n- **End time**: The earliest end among constraints is Cara (16:00), Hana (16:00), and Ana (17:00). Thus, everyone is available together from **15:00 to 16:00**.\n\nLet's check the meeting room availability for this window:\n- The room is free from **13:00 to 16:00**, which completely covers the 15:00\u201316:00 slot.\n\nTherefore, a 2-hour meeting starting at 14:00 and ending at 16:00 fits all constraints (Eli is available from 15:00, so a 2-hour meeting from 14:00 would violate Eli's unavailability until 15:00). Wait, let's re-verify the duration: a 2-hour meeting needs a 2-hour block. \n- Everyone's overlap is **15:00 to 16:00**, which is only **1 hour** long. \n\nLet's re-read Eli's constraint: \"Eli is unavailable from 13:00 to 15:00 local time\" (which is 13:00 to 15:00 London time). \n- Eli's availability: 14:00 to 18:00.\n- Minus unavailability (13:00 to 15:00): Eli is actually available from **15:00 to 18:00**.\n- Overlap for everyone:\n  - Fay: 13:00\u201319:00\n  - Hana: 11:00\u201316:00\n  - Eli: 15:00\u201318:00\n  - Gus: 14:00\u201318:00\n  - Ben: 14:00\u201319:00\n  - Cara: 14:00\u201316:00\n  - Ana: 11:00\u201317:00\n  - Dev: 13:00\u201319:00\n\nThe intersection of all participants is **15:00 to 16:00** (limited by Cara and Hana who become unavailable at 16:00). This intersection is only 1 hour. There is no 2-hour window where all 8 people are simultaneously free.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0026",
+    "n_people": 5,
+    "n_extra": 6,
+    "time_zones": true,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a 1-hour meeting time that satisfies all participants' availability, time zones, and constraints, let's convert everyone's availability into London time (UTC+0).\n\n**Participants and their constraints in London time (UTC+0):**\n\n1. **Hana** (Lisbon, UTC+0): \n   - Available: 11:00 - 16:00 local time = **11:00 - 16:00 London time**\n\n2. **Ben** (Dubai, UTC+4, which is UTC+4):\n   - Available: 17:00 - 21:00 local time = 13:00 - 17:00 London time.\n   - Constraint 1: Cannot attend 15:00 - 17:00 local time = 11:00 - 13:00 London time.\n   - Constraint 2: Cannot start before 16:00 local time = before 12:00 London time.\n   - Constraint 3: Unavailable from 16:00 to 18:00 local time = 12:00 to 14:00 London time.\n   - Combining Ben's availability: Allowed 17:00-21:00 local, minus the exclusions, leaves local 18:00 - 21:00 = **14:00 - 17:00 London time**.\n\n3. **Gus** (Cairo, UTC+2):\n   - Available: 14:00 - 18:00 local time = 12:00 - 16:00 London time.\n   - Constraint 1: Cannot attend 15:00 - 17:00 local time = 13:00 - 15:00 London time.\n   - Constraint 2: Cannot end after 18:00 local time = after 16:00 London time.\n   - Combining Gus's availability: 12:00-13:00 and 15:00-16:00 London time.\n\n4. **Fay** (Sao Paulo, UTC-3):\n   - Available: 8:00 - 12:00 local time = **11:00 - 15:00 London time**\n\n5. **Eli** (London, UTC+0):\n   - Available: **14:00 - 17:00 London time**\n\n6. **Meeting Room** (London time):\n   - Free: **16:00 - 19:00** and **20:00 - 23:00 London time**\n\n**Finding the Overlap:**\n- Hana: 11:00 - 16:00\n- Ben: 14:00 - 17:00\n- Gus: 12:00-13:00 or 15:00-16:00\n- Fay: 11:00 - 15:00\n- Eli: 14:00 - 17:00\n- Room: 16:00 - 19:00 or 20:00 - 23:00\n\nLet's test Gus's available windows:\n- Window 1 (12:00-13:00): Fay is available, but Ben and Eli are not available until 14:00. Room is not free.\n- Window 2 (15:00-16:00): \n  - Hana: Available (11:00-16:00)\n  - Ben: Available (14:00-17:00)\n  - Gus: Available (15:00-16:00)\n  - Fay: Available (11:00-15:00 -> wait, Fay is only available until 15:00, so she misses the 15:00-16:00 window).\n\nLet's re-verify Fay: 8:00-12:00 local (UTC-3) is 11:00-15:00 London. So Fay is **not** available at 15:00-16:00.\n\nSince there is no common 1-hour overlap where Hana, Ben, Gus, Fay, Eli, and the meeting room are all simultaneously available, no valid slot exists.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0027",
+    "n_people": 7,
+    "n_extra": 1,
+    "time_zones": false,
+    "negation": false,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 12
+      }
+    ],
+    "output": "To find a suitable 1-hour meeting time for all participants, let's look at the available time windows for each person:\n\n* **Ana:** 10:00 \u2013 14:00\n* **Ben:** 11:00 \u2013 14:00\n* **Dev:** 9:00 \u2013 15:00\n* **Fay:** 9:00 \u2013 15:00 (The call from 15:00-16:00 is outside her general 9:00-15:00 window, so her available window remains 9:00-15:00).\n* **Cara:** 12:00 \u2013 16:00\n* **Gus:** 10:00 \u2013 14:00\n* **Eli:** 10:00 \u2013 13:00\n\nNow, we find the intersection of all these availability windows (the latest start time and the earliest end time):\n* Latest start time: **12:00** (determined by Cara)\n* Earliest end time: **13:00** (determined by Eli)\n\nThe only overlapping 1-hour window where everyone is available is from 12:00 to 13:00.\n\nANSWER: 12",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0028",
+    "n_people": 5,
+    "n_extra": 4,
+    "time_zones": true,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 16
+      }
+    ],
+    "output": "To find the suitable 2-hour meeting slot for Fay, Dev, Cara, Gus, and Eli, let's convert everyone's availability into London time (UTC+0).\n\n**1. Availability in London time (UTC+0):**\n* **Fay (New York, UTC-5):** Available 10:00\u201316:00 local time. \n  * In London time (+5 hours): **15:00\u201321:00 London time**.\n* **Dev (Sao Paulo, UTC-3):** Available 12:00\u201316:00 local time. \n  * In London time (+3 hours): **15:00\u201319:00 London time**.\n* **Cara (Lisbon, UTC+0):** Available 14:00\u201319:00 local time. \n  * In London time (+0 hours): **14:00\u201319:00 London time**. \n  * *Constraint:* Unavailable between 21:00 and 23:00 (irrelevant here since her availability ends at 19:00).\n* **Gus (Lisbon, UTC+0):** Available 16:00\u201321:00 local time. \n  * In London time (+0 hours): **16:00\u201321:00 London time**.\n* **Eli (London, UTC+0):** Available 15:00\u201319:00 local time. \n  * In London time: **15:00\u201319:00 London time**.\n  * *Constraint:* Unavailable 21:00\u201322:00 (irrelevant). Cannot end after 20:00 (availability already ends at 19:00).\n\n**2. Overlap of all participants:**\n* Fay: 15:00\u201321:00\n* Dev: 15:00\u201319:00\n* Cara: 14:00\u201319:00\n* Gus: 16:00\u201321:00\n* Eli: 15:00\u201319:00\n\nThe common window where **everyone** is available is **16:00 to 19:00 London time**.\n\n**3. Meeting Room Availability (London time):**\n* Free from **15:00 to 18:00** and from 21:00 to 24:00.\n\n**4. Final Intersection (Participants + Room):**\n* Participant overlap: 16:00\u201319:00\n* Room availability: 15:00\u201318:00 (and 21:00\u201324:00)\n\nThe intersection for a 2-hour meeting is **16:00 to 18:00 London time**.\n\nTherefore, the meeting should start at 16:00 London time.\n\nANSWER: 16",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0029",
+    "n_people": 8,
+    "n_extra": 6,
+    "time_zones": true,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 10
+      }
+    ],
+    "output": "To find the valid 2-hour meeting slot for all participants, let's convert everyone's availability and constraints into London time (UTC+0).\n\n**Participants and their UTC offsets:**\n*   **Eli:** UTC+2\n*   **Dev:** UTC+0\n*   **Cara:** UTC+3\n*   **Ana:** UTC+1\n*   **Hana:** UTC+1\n*   **Gus:** UTC+0\n*   **Ben:** UTC+1\n*   **Fay:** UTC+2\n\n**Converting availabilities and constraints to London Time (UTC+0):**\n\n1.  **Eli (UTC+2):** \n    *   Available: 10:00\u201316:00 local $\\rightarrow$ 08:00\u201314:00 London.\n    *   Constraint: Cannot start before 10:00 local $\\rightarrow$ cannot start before 08:00 London.\n    *   Constraint: Cannot end after 14:00 local $\\rightarrow$ cannot end after 12:00 London.\n    *   *Eli's valid window:* **08:00\u201312:00 London**.\n\n2.  **Dev (UTC+0):** \n    *   Available: 09:00\u201315:00 local $\\rightarrow$ **09:00\u201315:00 London**.\n\n3.  **Cara (UTC+3):** \n    *   Available: 13:00\u201316:00 local $\\rightarrow$ **10:00\u201313:00 London**.\n\n4.  **Ana (UTC+1):** \n    *   Available: 08:00\u201313:00 local $\\rightarrow$ 07:00\u201312:00 London.\n    *   Constraint: Unavailable 13:00\u201314:00 local $\\rightarrow$ 12:00\u201313:00 London (already outside availability).\n    *   *Ana's valid window:* **07:00\u201312:00 London**.\n\n5.  **Hana (UTC+1):** \n    *   Available: 08:00\u201314:00 local $\\rightarrow$ 07:00\u201313:00 London.\n    *   Constraint: Cannot end after 15:00 local $\\rightarrow$ cannot end after 14:00 London.\n    *   *Hana's valid window:* **07:00\u201313:00 London**.\n\n6.  **Gus (UTC+0):** \n    *   Available: **09:00\u201313:00 London**.\n\n7.  **Ben (UTC+1):** \n    *   Available: 09:00\u201314:00 local $\\rightarrow$ **08:00\u201313:00 London**.\n\n8.  **Fay (UTC+2):** \n    *   Available: 11:00\u201316:00 local $\\rightarrow$ **09:00\u201314:00 London**.\n\n9.  **Meeting Room:** \n    *   Free: **09:00\u201313:00** and 16:00\u201317:00 London time.\n\n10. **General Rule:** \n    *   May not run past 13:00 unless it starts at or after 10:00 London time. (Since the meeting must end by 13:00 due to the room availability 09:00\u201313:00, this rule is automatically satisfied).\n\n**Finding the Intersection:**\n*   Eli: 08:00\u201312:00\n*   Dev: 09:00\u201315:00\n*   Cara: 10:00\u201313:00\n*   Ana: 07:00\u201312:00\n*   Hana: 07:00\u201313:00\n*   Gus: 09:00\u201313:00\n*   Ben: 08:00\u201313:00\n*   Fay: 09:00\u201314:00\n*   Room: 09:00\u201313:00\n\nIntersecting all requirements:\n*   Start time cannot be before: $\\max(08:00 \\text{ [Eli]}, 09:00 \\text{ [Dev, Gus, Fay, Room]}, 10:00 \\text{ [Cara]}) = \\mathbf{10:00}$ London.\n*   End time cannot be after: $\\min(12:00 \\text{ [Eli, Ana]}, 13:00 \\text{ [Cara, Hana, Gus, Ben, Room]}) = \\mathbf{12:00}$ London.\n\nTherefore, the only possible 2-hour window is from 10:00 to 12:00 London time.\n\nANSWER: 10",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0030",
+    "n_people": 8,
+    "n_extra": 7,
+    "time_zones": true,
+    "negation": false,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a suitable 1-hour meeting time for all participants, let's convert all availability and constraints into London time (UTC+0).\n\n**Participants and their London time availability (incorporating all constraints):**\n\n1. **Ana (London, UTC+0):** \n   - Available: 11:00 - 14:00\n\n2. **Fay (Berlin, UTC+1 $\\rightarrow$ London UTC+0 is -1h):** \n   - Available: 11:00 - 17:00 local $\\rightarrow$ 10:00 - 16:00 London\n   - Must leave by 16:00 local $\\rightarrow$ 15:00 London\n   - *Fay's effective London availability:* **10:00 - 15:00**\n\n3. **Hana (London, UTC+0):** \n   - Available: **13:00 - 16:00**\n\n4. **Ben (Sao Paulo, UTC-3 $\\rightarrow$ London UTC+0 is +3h):** \n   - Available: 8:00 - 12:00 local $\\rightarrow$ 11:00 - 15:00 London\n   - Can only start from 10:00 local $\\rightarrow$ 13:00 London\n   - *Ben's effective London availability:* **13:00 - 15:00**\n\n5. **Cara (Cairo, UTC+2 $\\rightarrow$ London UTC+0 is -2h):** \n   - Available: 15:00 - 18:00 local $\\rightarrow$ 13:00 - 16:00 London\n   - Call from 19:00 to 21:00 local (does not affect London daytime)\n   - *Cara's effective London availability:* **13:00 - 16:00**\n\n6. **Eli (Lisbon, UTC+0):** \n   - Available: 11:00 - 16:00 local $\\rightarrow$ 11:00 - 16:00 London\n   - Call from 10:00 to 12:00 local $\\rightarrow$ 10:00 to 12:00 London\n   - *Eli's effective London availability:* **12:00 - 16:00**\n\n7. **Gus (Berlin, UTC+1 $\\rightarrow$ London UTC+0 is -1h):** \n   - Available: 14:00 - 17:00 local $\\rightarrow$ 13:00 - 16:00 London\n   - Call from 15:00 to 16:00 local $\\rightarrow$ 14:00 to 15:00 London\n   - *Gus's effective London availability:* 13:00 - 16:00, but busy 14:00 - 15:00. So, **13:00 - 14:00** and **15:00 - 16:00**\n\n8. **Dev (Moscow, UTC+3 $\\rightarrow$ London UTC+0 is -3h):** \n   - Available: 13:00 - 20:00 local $\\rightarrow$ 10:00 - 17:00 London\n   - Call from 13:00 to 15:00 local $\\rightarrow$ 10:00 to 12:00 London\n   - *Dev's effective London availability:* **12:00 - 17:00**\n\n9. **Meeting Room (London time):** \n   - Free: **11:00 - 13:00** and **14:00 - 16:00**\n\n---\n\n**Finding the intersection of all availability:**\n\nLet's check the two room-availability windows in London time:\n\n* **Window 1: 11:00 - 13:00 London time**\n  - Ben is not available yet (Ben is only available from 13:00). \n  - Therefore, no common slot here.\n\n* **Window 2: 14:00 - 16:00 London time**\n  - Let's check everyone's availability during 14:00 - 15:00:\n    - Ana: 11:00 - 14:00 (Wait, Ana is only available *until* 14:00, so she is not available from 14:00 onwards).\n  - Let's re-examine Ana's availability: Ana is available 11:00 - 14:00. This means Ana is free until 14:00, so a 1-hour meeting starting at 13:00 ends at 14:00.\n\nLet's check the slot **13:00 - 14:00 London time**:\n- **Ana:** Available (11:00 - 14:00) $\\rightarrow$ **Yes**\n- **Fay:** Available (10:00 - 15:00) $\\rightarrow$ **Yes**\n- **Hana:** Available (13:00 - 16:00) $\\rightarrow$ **Yes**\n- **Ben:** Available (13:00 - 15:00) $\\rightarrow$ **Yes**\n- **Cara:** Available (13:00 - 16:00) $\\rightarrow$ **Yes**\n- **Eli:** Available (12:00 - 16:00) $\\rightarrow$ **Yes**\n- **Gus:** Available (13:00 - 16:00, and his call is 14:00-15:00, so 13:00-14:00 is free) $\\rightarrow$ **Yes**\n- **Dev:** Available (12:00 - 17:00) $\\rightarrow$ **Yes**\n- **Meeting Room:** Free from 11:00 - 13:00 and 14:00 - 16:00? Wait! \n\nLet's re-verify the meeting room schedule:\nThe room is free from **11:00 to 13:00** and from **14:00 to 16:00**. \nAt 13:00 - 14:00, the room is **booked** (since it's only free 11-13 and 14-16).\n\nLet's check if there's any other slot.\nWhat about **14:00 - 15:00**?\n- Room is free (14:00 - 16:00).\n- Ana's availability ends at 14:00 (so Ana cannot attend a meeting starting at 14:00).\n\nLet's double-check all constraints to see if any overlap exists:\n- Ana: 11:00 - 14:00\n- Room: 11:00 - 13:00 OR 14:00 - 16:00\n\nSince Ana must finish by 14:00, the meeting must happen during Ana's availability (11:00 - 14:00). \nThe only room availability that overlaps with Ana's time is 11:00 - 13:00.\nDuring 11:00 - 13:00:\n- Ben cannot start until 13:00 (10:00 local time in Sao Paulo). \n\nThus, there is no single hour where Ana, Ben, the meeting room, and all other constraints are simultaneously satisfied.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0031",
+    "n_people": 7,
+    "n_extra": 4,
+    "time_zones": false,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 13
+      }
+    ],
+    "output": "To find a 2-hour meeting slot for all participants (Ben, Ana, Dev, Hana, Eli, Cara, and Fay), let's analyze the availability constraints for each person and the external rules.\n\n**Availability Windows:**\n* **Ben:** 11:00 \u2013 15:00\n* **Ana:** 13:00 \u2013 16:00\n* **Dev:** 13:00 \u2013 18:00\n* **Hana:** 10:00 \u2013 15:00\n* **Eli:** 12:00 \u2013 16:00 (also note the rule: cannot start before 11:00, which is already satisfied)\n* **Cara:** 12:00 \u2013 18:00\n* **Fay:** 10:00 \u2013 16:00 (unavailable between 16:00 and 17:00)\n\n**Intersection of All Participants' Availability:**\n* Start time must be $\\ge \\max(11, 13, 13, 10, 12, 12, 10) = 13:00$\n* End time must be $\\le \\min(15, 16, 18, 15, 16, 18, 16) = 15:00$\n\nThus, the common available window for everyone is **13:00 to 15:00**.\n\n**Check Additional Rules:**\n* **Room availability:** The only meeting room is free from **13:00 to 15:00** and 18:00 to 19:00. The 13:00\u201315:00 slot matches the room availability.\n* **Meeting length:** Exactly 2 hours (13:00 to 15:00).\n* **Timing constraints:** Since the meeting starts at 13:00, it satisfies the rule regarding running past 16:00 (it ends at 15:00).\n\nTherefore, the only valid 2-hour meeting slot is from 13:00 to 15:00.\n\nANSWER: 13",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0032",
+    "n_people": 7,
+    "n_extra": 2,
+    "time_zones": false,
+    "negation": true,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a suitable 2-hour meeting time for all participants, let's analyze the available time window for each person by taking the intersection of their individual availability (and applying any constraints):\n\n1. **Fay**: 12:00 - 15:00\n2. **Cara**: 12:00 - 16:00\n3. **Hana**: 10:00 - 14:00 (also restricted from 16:00 - 18:00, which doesn't affect her current window)\n4. **Ana**: 11:00 - 15:00, *minus* 11:00 - 13:00 $\\rightarrow$ Available from **13:00 - 15:00**\n5. **Dev**: 11:00 - 15:00\n6. **Eli**: 10:00 - 16:00\n7. **Ben**: 10:00 - 15:00\n\nNow, let's find the overlapping interval for all participants:\n- Latest start time: max(12:00, 12:00, 10:00, **13:00**, 11:00, 10:00, 10:00) = **13:00**\n- Earliest end time: min(15:00, 16:00, **14:00**, 15:00, 15:00, 16:00, 15:00) = **14:00**\n\nThe overlapping availability for everyone is from 13:00 to 14:00. This window is only 1 hour long, but we need a **2-hour meeting**. \n\nChecking the constraints and windows again:\n- Hana is only available until 14:00.\n- Ana is only available starting at 13:00.\n\nBecause Ana cannot start before 13:00 and Hana must leave by 14:00, there is no continuous 2-hour window where both Hana and Ana (along with everyone else) are simultaneously available.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0033",
+    "n_people": 2,
+    "n_extra": 10,
+    "time_zones": true,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 14
+      }
+    ],
+    "output": "To find a suitable 2-hour meeting time for Cara (Cairo, UTC+2) and Fay (London, UTC+0), let's first convert all availability and constraints into London time (UTC+0). Note that Cairo is 2 hours ahead of London, so Cairo time minus 2 hours equals London time.\n\n**1. Cara's Availability (converted to London time, UTC+0):**\n* Available 13:00 - 20:00 local time $\\rightarrow$ 11:00 - 18:00 London time.\n* Cannot attend between 18:00 and 20:00 local time $\\rightarrow$ 16:00 - 18:00 London time (already outside her general window, but reinforces it).\n* Cannot end after 19:00 local time $\\rightarrow$ Must end by 17:00 London time.\n* Unavailable from 19:00 to 21:00 local time $\\rightarrow$ 17:00 - 19:00 London time.\n* *Combined Cara London time availability for a 2-hour meeting:* 11:00 to 17:00 London time (meaning latest start is 15:00 to finish by 17:00).\n\n**2. Fay's Availability (London time, UTC+0):**\n* Available 14:00 - 18:00 local time $\\rightarrow$ 14:00 - 18:00 London time.\n* Cannot start before 12:00 local time $\\rightarrow$ 12:00 London time (already covered by 14:00 start).\n* Unavailable from 12:00 to 14:00 local time $\\rightarrow$ 12:00 to 14:00 London time.\n* Unavailable from 11:00 to 13:00 local time $\\rightarrow$ 11:00 to 13:00 London time.\n* *Combined Fay London time availability:* 14:00 to 18:00 London time.\n\n**3. Room Availability (London time, UTC+0):**\n* Free from 13:00 to 16:00 and from 19:00 to 20:00 London time.\n\n**4. Additional Constraints:**\n* \"A meeting may not run past 16:00 unless it starts at or after 14:00 London time.\"\n  * Since our meetings will start at or after 14:00 (due to Fay's availability starting at 14:00), this constraint is satisfied for any slot starting at 14:00 or later.\n\n**5. Overlapping Availability for a 2-Hour Meeting:**\n* Fay is available: 14:00 - 18:00\n* Room is available: 13:00 - 16:00 and 19:00 - 20:00 (Overlap with Fay: 14:00 - 16:00)\n* Cara is available: up to 17:00 London time (meaning for a 2-hour meeting, she can start between 11:00 and 15:00).\n\nLet's check the room and participant overlap:\n* Room is free: 14:00 - 16:00 (This allows a 2-hour meeting from **14:00 to 16:00**).\n* Let's verify 14:00 - 16:00 London time:\n  * **Fay:** Available (14:00 - 18:00 London).\n  * **Cara:** 14:00 - 16:00 London time corresponds to 16:00 - 18:00 Cairo time. Cara is available (13:00-20:00 Cairo), not in her 18:00-20:00 restriction, and ends by 19:00 local time.\n  * **Room:** Free 13:00 - 16:00 London time (meeting ends right at 16:00).\n\nThus, a 2-hour meeting starting at 14:00 London time satisfies all conditions.\n\nANSWER: 14",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0034",
+    "n_people": 2,
+    "n_extra": 1,
+    "time_zones": false,
+    "negation": false,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 15
+      },
+      {
+        "m": 16
+      },
+      {
+        "m": 17
+      }
+    ],
+    "output": "To find a 1-hour meeting time for Ana and Fay, let's analyze their availability and constraints:\n\n1. **Ana's availability:** 15:00 to 20:00\n2. **Fay's availability:** 14:00 to 19:00\n3. **Fay's constraint:** Must leave by 18:00 (meaning Fay is available until 18:00)\n\nNow, let's find the overlapping window where both are available:\n* Start time: The later of the two start times = $\\max(15:00, 14:00) = 15:00$\n* End time: The earlier of the two end times (factoring in Fay's hard stop at 18:00) = $\\min(20:00, 18:00) = 18:00$\n\nThe overlapping available window is from 15:00 to 18:00. \n\nSince the meeting is 1-hour long, the possible start times range from 15:00 to 17:00 (so the meeting ends by 18:00). Standard scheduling typically looks for the earliest possible valid slot. The earliest hour the meeting can start is 15:00.\n\nANSWER: 15",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0035",
+    "n_people": 8,
+    "n_extra": 9,
+    "time_zones": false,
+    "negation": false,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a 2-hour meeting slot for all participants (Ben, Dev, Fay, Hana, Gus, Eli, Ana, and Cara), let's determine the combined availability by analyzing each person's schedule and constraints, as well as the meeting room availability.\n\n1. **Meeting Room Availability:**\n   - 13:00 to 16:00\n   - 19:00 to 21:00\n\n2. **Participant Availability (incorporating calls and leaving times):**\n   - **Ben:** Available 13:00-16:00, but has a call from 15:00-16:00. -> *Available: 13:00-15:00*\n   - **Dev:** Available 13:00-17:00, but has a call from 12:00-14:00 and 19:00-21:00. -> *Available: 14:00-17:00*\n   - **Fay:** Available 16:00-18:00. -> *Available: 16:00-18:00*\n   - **Hana:** Available 11:00-17:00, with a call from 11:00-12:00 (already outside the room slots). -> *Available: 12:00-17:00*\n   - **Gus:** Available 12:00-18:00, must leave by 16:00. -> *Available: 12:00-16:00*\n   - **Eli:** Available 12:00-18:00. -> *Available: 12:00-18:00*\n   - **Ana:** Available 12:00-16:00. -> *Available: 12:00-16:00*\n   - **Cara:** Available 12:00-16:00, must leave by 18:00, calls from 12:00-14:00 and 13:00-15:00. -> *Available: 15:00-16:00*\n\n3. **Finding the Overlap:**\n   - Let's check **Ben's** available window (13:00-15:00). Cara is busy until 15:00.\n   - Let's check **Cara's** available window (15:00-16:00). Ben is busy from 15:00-16:00.\n   - Let's check **Fay's** availability (16:00-18:00). Gus must leave by 16:00, Ana and Cara must leave or are unavailable by 16:00, and the room is booked from 16:00 to 19:00.\n   - Let's check the evening room slot (19:00-21:00). Dev has a call during this time, and multiple participants are unavailable.\n\nSince there is no common 2-hour window where all participants and the room are simultaneously available, no valid slot exists.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0036",
+    "n_people": 2,
+    "n_extra": 4,
+    "time_zones": true,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 12
+      }
+    ],
+    "output": "To find a suitable 2-hour meeting slot for Cara (London, UTC+0) and Eli (Dubai, UTC+4), let's analyze the constraints by converting all times to London time (UTC+0). Note that Dubai is 4 hours ahead of London ($\\text{Dubai time} = \\text{London time} + 4$).\n\n1. **Cara's Availability (London time):**\n   * 10:00 to 15:00\n\n2. **Eli's Availability (converted to London time):**\n   * Eli is available 13:00 to 21:00 local Dubai time.\n   * In London time (minus 4 hours): $13:00 - 4\\text{h} = 09:00$ to $21:00 - 4\\text{h} = 17:00$.\n   * **Constraint:** Eli cannot attend between 14:00 and 16:00 local time (which is $10:00$ to $12:00$ London time).\n   * **Constraint:** Eli is unavailable from 15:00 to 16:00 local time (which is $11:00$ to $12:00$ London time, already covered).\n   * Therefore, Eli's available London times are $09:00$ to $17:00$, *excluding* $10:00$ to $12:00$. This leaves **09:00\u201310:00** and **12:00\u201317:00** London time.\n\n3. **Meeting Room Availability (London time):**\n   * Free from 12:00 to 14:00 and 16:00 to 17:00.\n\n4. **Meeting Rule:**\n   * May not run past 14:00 unless it starts at or after 12:00 London time.\n\n5. **Intersection of All Constraints (London time):**\n   * **Slot A: 12:00 to 14:00**\n     * Cara available? Yes (10:00\u201315:00).\n     * Eli available? Yes (Eli's local 16:00\u201318:00, which is 12:00\u201314:00 London time).\n     * Room free? Yes (12:00\u201314:00).\n     * Rule check: Starts at 12:00 (which is $\\ge 12:00$), so running until 14:00 is allowed.\n     * Duration: Exactly 2 hours (12:00 to 14:00).\n   * **Slot B: 16:00 to 17:00** (Only 1 hour, room not free long enough for a 2-hour meeting).\n\nThus, the only valid 2-hour meeting slot starts at 12:00 London time.\n\nANSWER: 12",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0037",
+    "n_people": 5,
+    "n_extra": 4,
+    "time_zones": false,
+    "negation": false,
+    "feasible": false,
+    "solutions": [],
+    "output": "To find a suitable 1-hour meeting time for all participants, let's analyze the availability and constraints for each person and the meeting room:\n\n1. **Eli:** Available 10:00-13:00, but has a call from 13:00 to 15:00. This means Eli's only available window is **10:00-13:00**.\n2. **Dev:** Available **11:00-14:00**.\n3. **Ana:** Available **10:00-16:00**.\n4. **Cara:** Available 9:00-16:00, but has a call from 13:00 to 15:00. This leaves Cara available 9:00-13:00 and 15:00-16:00.\n5. **Hana:** Available 10:00-15:00, with a constraint that she can only start meetings from 14:00 onward. This leaves Hana available **14:00-15:00**.\n6. **Meeting Room:** Free from 12:00 to 15:00 and from 16:00 to 18:00.\n\nNow, let's find the overlapping available time for everyone:\n- Eli is only available until 13:00.\n- Hana is only available starting from 14:00.\n\nSince Eli cannot attend any time at or after 14:00, and Hana cannot attend any time before 14:00, there is no single hour where both Eli and Hana are available.\n\nANSWER: none",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0038",
+    "n_people": 5,
+    "n_extra": 8,
+    "time_zones": true,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 9
+      }
+    ],
+    "output": "To find a valid 2-hour meeting slot for all participants (Gus, Eli, Cara, Ben, and Dev), we need to analyze everyone's availability in a common time zone. Let's use London time (UTC+0).\n\n**Participant Time Zones & Constraints (converted to London time, UTC+0):**\n*   **Gus (Cairo, UTC+2 = London + 2):**\n    *   Available: 11:00-13:00 local $\\rightarrow$ 09:00-11:00 London.\n    *   Constraint: Cannot attend 14:00-15:00 local (12:00-13:00 London) and cannot start before 9:00 local (07:00 London).\n*   **Eli (Cairo, UTC+2 = London + 2):**\n    *   Available: 11:00-16:00 local $\\rightarrow$ 09:00-14:00 London.\n*   **Cara (Lisbon, UTC+0 = London + 0):**\n    *   Available: 6:00-13:00 local $\\rightarrow$ 06:00-13:00 London.\n    *   Constraint: Unavailable 12:00-14:00 local $\\rightarrow$ 12:00-14:00 London. Therefore, Cara is available 06:00-12:00 London.\n*   **Ben (Dubai, UTC+4 = London + 4):**\n    *   Available: 10:00-17:00 local $\\rightarrow$ 06:00-13:00 London.\n    *   Constraint: Unavailable 15:00-16:00 local $\\rightarrow$ 11:00-12:00 London.\n*   **Dev (Cairo, UTC+2 = London + 2):**\n    *   Available: 10:00-15:00 local $\\rightarrow$ 08:00-13:00 London.\n    *   Constraints: Cannot end after 13:00 local (11:00 London) and cannot start before 10:00 local (08:00 London). Thus, Dev is available strictly between 08:00 and 11:00 London time.\n*   **Meeting Room (London time):**\n    *   Free: 09:00-13:00 and 15:00-18:00 London time.\n\n**Intersecting Availability (in London time):**\n1.  **Gus:** 09:00 - 11:00\n2.  **Eli:** 09:00 - 14:00\n3.  **Cara:** 06:00 - 12:00\n4.  **Ben:** 06:00 - 13:00 (except 11:00-12:00)\n5.  **Dev:** 08:00 - 11:00\n6.  **Room:** 09:00 - 13:00 or 15:00 - 18:00\n\n**Finding the Common Overlap:**\n*   From Dev and Gus, the upper bound for the start/end is constrained by Dev ending at 11:00 London time and Gus starting at 09:00 London time.\n*   Therefore, the only possible window where Gus, Eli, Cara, Ben, Dev, and the room are *all* simultaneously available is **09:00 to 11:00 London time**.\n\nLet's check the 2-hour slot starting at 09:00 London time:\n*   **Gus:** Available (09:00-11:00 London).\n*   **Eli:** Available (09:00-14:00 London).\n*   **Cara:** Available (06:00-12:00 London).\n*   **Ben:** Available (06:00-13:00 London, 11:00-12:00 is his unavailable time, but 09:00-11:00 is fine).\n*   **Dev:** Available (08:00-11:00 London).\n*   **Room:** Free (09:00-13:00 London).\n*   **Additional rule check:** \"A meeting may not run past 12:00 unless it starts at or after 9:00 London time.\" Our meeting starts at 9:00 London time, satisfying this condition.\n\nThus, the 2-hour meeting must start at 09:00 London time.\n\nANSWER: 9",
+    "correct": true,
+    "unparseable": false
+  },
+  {
+    "id": "A_100_0039",
+    "n_people": 6,
+    "n_extra": 9,
+    "time_zones": true,
+    "negation": true,
+    "feasible": true,
+    "solutions": [
+      {
+        "m": 9
+      }
+    ],
+    "output": "To find a suitable 2-hour meeting slot for all participants, let's convert all availability and constraints into London time (UTC+0):\n\n1. **Hana** (Lisbon, UTC+0): \n   - Available: 7:00\u201314:00 UTC\n\n2. **Ana** (Dubai, UTC+4 $\\rightarrow$ UTC+0 is -4 hours):\n   - Base availability: 10:00\u201317:00 local $\\rightarrow$ 6:00\u201313:00 UTC\n   - Constraint 1: Unavailable 15:00\u201316:00 local $\\rightarrow$ 11:00\u201312:00 UTC (Already outside 6:00\u201313:00)\n   - Constraint 2: Unavailable 15:00\u201317:00 local $\\rightarrow$ 11:00\u201313:00 UTC (Removes 11:00\u201313:00 UTC)\n   - Constraint 3: Cannot start before 13:00 local $\\rightarrow$ cannot start before 9:00 UTC.\n   - Combined Ana UTC availability: **9:00\u201311:00 UTC**\n\n3. **Eli** (Berlin, UTC+1 $\\rightarrow$ UTC+0 is -1 hour):\n   - Base availability: 8:00\u201314:00 local $\\rightarrow$ 7:00\u201313:00 UTC\n   - Constraint 1: Cannot start before 9:00 local $\\rightarrow$ cannot start before 8:00 UTC\n   - Constraint 2: Unavailable 12:00\u201313:00 local $\\rightarrow$ 11:00\u201312:00 UTC\n   - Combined Eli UTC availability: **9:00\u201311:00 UTC** (since 8:00\u20139:00 UTC is allowed by base, but let's check other constraints).\n\n4. **Dev** (Moscow, UTC+3 $\\rightarrow$ UTC+0 is -3 hours):\n   - Available: 10:00\u201314:00 local $\\rightarrow$ **7:00\u201311:00 UTC**\n\n5. **Gus** (London, UTC+0):\n   - Base availability: **8:00\u201311:00 UTC**\n   - Constraint: Cannot end after 13:00 local $\\rightarrow$ cannot end after 13:00 UTC (irrelevant for 11:00 cap).\n\n6. **Fay** (Lisbon, UTC+0):\n   - Base availability: 7:00\u201311:00 UTC\n   - Constraint: Cannot start before 9:00 local $\\rightarrow$ cannot start before 9:00 UTC.\n   - Combined Fay UTC availability: **9:00\u201311:00 UTC**\n\n7. **General Global Constraints**:\n   - \"A meeting may not run past 11:00 unless it starts at or after 9:00 London time.\" (Since the meeting must end by 11:00 UTC anyway due to Gus and Fay's availability ending at 11:00, this constraint is satisfied by starting at 9:00 UTC).\n\nNow, let's intersect all availabilities in London time (UTC):\n- Hana: 7:00\u201314:00\n- Ana: 9:00\u201311:00\n- Eli: 9:00\u201311:00 (avoiding 11:00-12:00 anyway)\n- Dev: 7:00\u201311:00\n- Gus: 8:00\u201311:00\n- Fay: 9:00\u201311:00\n\nThe only 2-hour window where everyone is available is from 9:00 to 11:00 London time.\n\nANSWER: 9",
+    "correct": true,
+    "unparseable": false
+  }
+]
