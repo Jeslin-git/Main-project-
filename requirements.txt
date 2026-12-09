@@ -43,6 +43,7 @@ preshed==3.0.13
 pydantic==2.14.1
 pydantic_core==2.50.1
 Pygments==2.21.0
+pytest==9.2.0
 pyparsing==3.3.3
 pyswip==0.3.3
 python-dateutil==2.9.0.post0
