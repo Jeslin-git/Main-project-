@@ -1,0 +1,509 @@
+[
+  {
+    "id": "sched_p01",
+    "tier": "easy",
+    "n_people": 2,
+    "n_meetings": 1,
+    "has_timezones": false,
+    "has_negation": false,
+    "text": "Alice is free from 9:00 to 12:00. Bob is free from 11:00 to 14:00. Find a start time for a 1-hour meeting that works for both. End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 1,
+      "solutions": [
+        {
+          "m": 11
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p02",
+    "tier": "easy",
+    "n_people": 2,
+    "n_meetings": 1,
+    "has_timezones": false,
+    "has_negation": false,
+    "text": "Alice is free from 10:00 to 13:00. Bob is free from 9:00 to 12:00. They need a 2-hour meeting. Find a start time that works for both. End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 1,
+      "solutions": [
+        {
+          "m": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p03",
+    "tier": "easy",
+    "n_people": 2,
+    "n_meetings": 1,
+    "has_timezones": false,
+    "has_negation": false,
+    "text": "Alice is free from 13:00 to 17:00. Bob is free from 8:00 to 11:00. They need a 1-hour meeting. Find a start time that works for both. End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": false,
+      "n_solutions": 0,
+      "solutions": []
+    }
+  },
+  {
+    "id": "sched_p04",
+    "tier": "easy",
+    "n_people": 2,
+    "n_meetings": 1,
+    "has_timezones": false,
+    "has_negation": true,
+    "text": "Priya and Dev are both free from 9:00 to 17:00 and need a 1-hour meeting. Dev cannot attend any meeting that starts before 14:00. End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 3,
+      "solutions": [
+        {
+          "m": 14
+        },
+        {
+          "m": 15
+        },
+        {
+          "m": 16
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p05",
+    "tier": "easy",
+    "n_people": 2,
+    "n_meetings": 1,
+    "has_timezones": false,
+    "has_negation": true,
+    "text": "Sam and Lee are both free from 9:00 to 17:00 and need a 2-hour meeting. Lee is at lunch from 12:00 to 13:00 and cannot attend during that time. End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 5,
+      "solutions": [
+        {
+          "m": 9
+        },
+        {
+          "m": 10
+        },
+        {
+          "m": 13
+        },
+        {
+          "m": 14
+        },
+        {
+          "m": 15
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p06",
+    "tier": "medium",
+    "n_people": 3,
+    "n_meetings": 1,
+    "has_timezones": false,
+    "has_negation": true,
+    "text": "Ana is free 9:00-15:00, Ben is free 10:00-16:00 and Chloe is free 8:00-12:00. They need a 1-hour meeting. Chloe cannot attend a meeting that starts at 11:00 or later. End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 1,
+      "solutions": [
+        {
+          "m": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p07",
+    "tier": "medium",
+    "n_people": 3,
+    "n_meetings": 1,
+    "has_timezones": false,
+    "has_negation": true,
+    "text": "Ana, Ben and Cy are all free 9:00-18:00 and need a 2-hour meeting. Ana has a standup from 9:00 to 10:00. Ben has a call from 11:00 to 12:00. Cy must leave by 15:00, so the meeting must end by 15:00. End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 2,
+      "solutions": [
+        {
+          "m": 12
+        },
+        {
+          "m": 13
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p08",
+    "tier": "medium",
+    "n_people": 3,
+    "n_meetings": 1,
+    "has_timezones": false,
+    "has_negation": false,
+    "text": "Ana is free 9:00-11:00, Ben is free 10:00-12:00 and Cy is free 11:00-13:00. They need a 1-hour meeting with all three present. Find a start time. End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": false,
+      "n_solutions": 0,
+      "solutions": []
+    }
+  },
+  {
+    "id": "sched_p09",
+    "tier": "medium",
+    "n_people": 3,
+    "n_meetings": 1,
+    "has_timezones": false,
+    "has_negation": true,
+    "text": "Ana is free 9:00-15:00, Ben is free 10:00-17:00 and Cy is free 9:00-17:00, but Cy cannot attend any meeting that starts before 12:00. The meeting needs a room for 1 hour, and the only room is available 10:00-12:00 and 14:00-16:00. Find a start time. End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 1,
+      "solutions": [
+        {
+          "m": 14
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p10",
+    "tier": "medium",
+    "n_people": 3,
+    "n_meetings": 1,
+    "has_timezones": false,
+    "has_negation": true,
+    "text": "Ana, Ben and Cy are all free 9:00-17:00, except Ben, who is only free from 10:00. They need a 2-hour meeting. A meeting may not run past 12:00 unless it starts at 13:00 or later. End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 4,
+      "solutions": [
+        {
+          "m": 10
+        },
+        {
+          "m": 13
+        },
+        {
+          "m": 14
+        },
+        {
+          "m": 15
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p11",
+    "tier": "hard",
+    "n_people": 3,
+    "n_meetings": 1,
+    "has_timezones": true,
+    "has_negation": false,
+    "text": "Ana is in London (UTC+0), Ben is in New York (UTC-5) and Maya is in Berlin (UTC+1). Each is available 9:00-17:00 in their own local time. Find a start time for a 1-hour meeting. Give the start hour in London time (UTC+0). End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 2,
+      "solutions": [
+        {
+          "m": 14
+        },
+        {
+          "m": 15
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p12",
+    "tier": "hard",
+    "n_people": 3,
+    "n_meetings": 1,
+    "has_timezones": true,
+    "has_negation": true,
+    "text": "Ana is in London (UTC+0), Ben is in New York (UTC-5) and Maya is in Berlin (UTC+1). Each is available 9:00-17:00 in their own local time. Maya cannot be in a meeting that ends after 15:00 Berlin time. Find a start time for a 1-hour meeting. Give the start hour in London time (UTC+0). End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": false,
+      "n_solutions": 0,
+      "solutions": []
+    }
+  },
+  {
+    "id": "sched_p13",
+    "tier": "hard",
+    "n_people": 4,
+    "n_meetings": 1,
+    "has_timezones": true,
+    "has_negation": true,
+    "text": "Ana is in London (UTC+0), Omar in Dubai (UTC+4), Ivan in Moscow (UTC+3) and Nour in Cairo (UTC+2). Each is available 9:00-17:00 local time. Nour is unavailable from 12:00 to 13:00 Cairo time. They need a 2-hour meeting. Give the start hour in London time (UTC+0). End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 1,
+      "solutions": [
+        {
+          "m": 11
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p14",
+    "tier": "hard",
+    "n_people": 5,
+    "n_meetings": 1,
+    "has_timezones": true,
+    "has_negation": true,
+    "text": "Ana (London, UTC+0) is available 9:00-17:00 local. Ben (New York, UTC-5) is available 9:00-17:00 local. Carla (Sao Paulo, UTC-3) is available 9:00-17:00 local. Dev (Lisbon, UTC+0) is available 10:00-18:00 local. Eve (Reykjavik, UTC+0) is available 8:00-16:00 local. Dev cannot attend a meeting that starts at 15:00 Lisbon time. They need a 1-hour meeting. Give the start hour in London time (UTC+0). End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 1,
+      "solutions": [
+        {
+          "m": 14
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p15",
+    "tier": "hard",
+    "n_people": 3,
+    "n_meetings": 2,
+    "has_timezones": false,
+    "has_negation": true,
+    "text": "Ana, Ben and Cy must schedule two 1-hour meetings on the same day. Meeting 1 is Ana and Ben. Meeting 2 is Ben and Cy. Ana is free 9:00-12:00, Ben is free 9:00-14:00 and Cy is free 11:00-15:00. Ben needs at least a 1-hour break between his two meetings (one must end at least an hour before the other starts). End with a final line exactly in the form `ANSWER: M1=<hour>, M2=<hour>`, or `ANSWER: none` if no valid schedule exists.",
+    "names": [
+      "M1",
+      "M2"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 6,
+      "solutions": [
+        {
+          "M1": 9,
+          "M2": 11
+        },
+        {
+          "M1": 10,
+          "M2": 12
+        },
+        {
+          "M1": 10,
+          "M2": 13
+        },
+        {
+          "M1": 9,
+          "M2": 12
+        },
+        {
+          "M1": 11,
+          "M2": 13
+        },
+        {
+          "M1": 9,
+          "M2": 13
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p16",
+    "tier": "very_hard",
+    "n_people": 5,
+    "n_meetings": 1,
+    "has_timezones": true,
+    "has_negation": true,
+    "text": "Ana is in London (UTC+0), Ben in Berlin (UTC+1), Chloe in Cairo (UTC+2), Dan in Dubai (UTC+4) and Eli in Moscow (UTC+3). Ana, Ben, Chloe and Dan are each available 9:00-17:00 local time; Eli is available 10:00-18:00 local time. Chloe has a standing call from 11:00 to 12:00 Cairo time. They need a 2-hour meeting. Ben cannot be in a meeting that ends after 13:00 Berlin time. Give the start hour in London time (UTC+0). End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 1,
+      "solutions": [
+        {
+          "m": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p17",
+    "tier": "very_hard",
+    "n_people": 5,
+    "n_meetings": 1,
+    "has_timezones": true,
+    "has_negation": true,
+    "text": "Ana is in London (UTC+0), Ben in Berlin (UTC+1), Chloe in Cairo (UTC+2), Dan in Dubai (UTC+4) and Eli in Moscow (UTC+3). Ana, Ben, Chloe and Dan are each available 9:00-17:00 local time; Eli is available 10:00-18:00 local time. Chloe has a standing call from 11:00 to 12:00 Cairo time. They need a 2-hour meeting. Ben cannot be in a meeting that ends after 12:00 Berlin time. Give the start hour in London time (UTC+0). End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": false,
+      "n_solutions": 0,
+      "solutions": []
+    }
+  },
+  {
+    "id": "sched_p18",
+    "tier": "very_hard",
+    "n_people": 4,
+    "n_meetings": 2,
+    "has_timezones": false,
+    "has_negation": true,
+    "text": "Ana, Ben, Cy and Dee need to hold two meetings in the same meeting room on the same day. Meeting X (2 hours) needs Ana, Ben and Cy. Meeting Y (1 hour) needs Ben and Dee. The room is already booked 10:00-11:00 and 13:00-14:00 by other teams. Ana is free 9:00-16:00, Ben is free 9:00-17:00, Cy is free 11:00-17:00, and Dee is free 9:00-12:00 and again 15:00-17:00. The meetings cannot overlap, and Ben needs at least a 1-hour gap between the end of one meeting and the start of the other. End with a final line exactly in the form `ANSWER: X=<hour>, Y=<hour>`, or `ANSWER: none` if no valid schedule exists.",
+    "names": [
+      "X",
+      "Y"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 5,
+      "solutions": [
+        {
+          "X": 11,
+          "Y": 9
+        },
+        {
+          "X": 14,
+          "Y": 11
+        },
+        {
+          "X": 14,
+          "Y": 9
+        },
+        {
+          "X": 11,
+          "Y": 15
+        },
+        {
+          "X": 11,
+          "Y": 16
+        }
+      ]
+    }
+  },
+  {
+    "id": "sched_p19",
+    "tier": "very_hard",
+    "n_people": 5,
+    "n_meetings": 1,
+    "has_timezones": true,
+    "has_negation": true,
+    "text": "Five colleagues must meet for a 3-hour workshop. Ana is in London (UTC+0), Ben in New York (UTC-5), Cam in Berlin (UTC+1), Dev in Cape Town (UTC+2) and Eve in Sao Paulo (UTC-3). Everyone is available 9:00-19:00 in their own local time. Company rule: nobody may be in a meeting past 18:00 local time unless the meeting is shorter than 2 hours. Give the start hour in London time (UTC+0). End with a final line exactly in the form `ANSWER: <start hour>` (e.g. `ANSWER: 14`), or `ANSWER: none` if no valid slot exists.",
+    "names": [
+      "m"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": false,
+      "n_solutions": 0,
+      "solutions": []
+    }
+  },
+  {
+    "id": "sched_p20",
+    "tier": "very_hard",
+    "n_people": 4,
+    "n_meetings": 3,
+    "has_timezones": false,
+    "has_negation": true,
+    "text": "Four colleagues schedule three 1-hour meetings in one day. Every meeting starts on the hour between 9:00 and 13:00 (so the last may end at 14:00). Meeting M1 is Ana and Ben, M2 is Ben and Cy, and M3 is Cy and Dee. M1 must come before M2, and M2 before M3. Ben is busy 10:00-11:00. Cy cannot attend anything that starts before 11:00. Dee is only free from 12:00 onward. Ana cannot attend M1 unless it starts before 11:00. End with a final line exactly in the form `ANSWER: M1=<hour>, M2=<hour>, M3=<hour>`, or `ANSWER: none` if no valid schedule exists.",
+    "names": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "domain": "scheduling",
+    "ground_truth": {
+      "feasible": true,
+      "n_solutions": 3,
+      "solutions": [
+        {
+          "M1": 9,
+          "M2": 11,
+          "M3": 13
+        },
+        {
+          "M1": 9,
+          "M2": 11,
+          "M3": 12
+        },
+        {
+          "M1": 9,
+          "M2": 12,
+          "M3": 13
+        }
+      ]
+    }
+  }
+]
