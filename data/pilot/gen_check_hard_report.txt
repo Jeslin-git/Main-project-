@@ -1,0 +1,41 @@
+Generated scheduling difficulty check (hard (exact solution set) mode)
+Model: gemini-3.5-flash-lite
+Problems: 40
+Overall accuracy: 82.5% (33/40)
+UNPARSEABLE answers: 0/40
+
+Accuracy by n_people:
+  6-8: 75.0% (20 problems)
+  9-10: 90.9% (11 problems)
+  11-12: 88.9% (9 problems)
+
+Accuracy by n_extra:
+  8-12: 91.7% (12 problems)
+  13-16: 73.3% (15 problems)
+  17-20: 84.6% (13 problems)
+
+Accuracy by time_zones:
+  False: 87.5% (24 problems)
+  True: 75.0% (16 problems)
+
+Accuracy by negation:
+  False: 83.3% (24 problems)
+  True: 81.2% (16 problems)
+
+Accuracy by ground truth:
+  feasible: 82.1% (28 problems)
+  no solution: 83.3% (12 problems)
+
+Wrong problems: 7
+  AH_100_0000: ANSWER: 9, 10 | ground truth: valid start hour(s): [9]
+  AH_100_0005: ANSWER: 18 | ground truth: none (no feasible schedule)
+  AH_100_0016: ANSWER: 14 | ground truth: none (no feasible schedule)
+  AH_100_0017: ANSWER: 15, 17, 18 | ground truth: valid start hour(s): [14, 15, 17, 18]
+  AH_100_0027: ANSWER: 13, 14 | ground truth: valid start hour(s): [14]
+  AH_100_0034: ANSWER: 16 | ground truth: valid start hour(s): [15, 16]
+  AH_100_0035: ANSWER: 11, 12 | ground truth: valid start hour(s): [11]
+
+Usage totals from the llm.py cost log:
+  Tokens: 76688
+  Estimated cost: $0.14731080 USD
+  Matching usage events: 40 (expected prompts: 40; token totals recorded: 40; cost totals recorded: 40)

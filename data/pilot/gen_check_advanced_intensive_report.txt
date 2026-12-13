@@ -1,0 +1,111 @@
+Generated scheduling difficulty check (advanced intensive mode)
+Model: gemini-3.5-flash-lite
+Problems: 40
+Overall accuracy: 47.5% (19/40)
+UNPARSEABLE answers: 6/40
+Unparseable classification: all six have an ANSWER line but omit M3; none is visibly truncated.
+  AX_102_0015: malformed/incomplete ANSWER line; 960 output tokens
+  AX_102_0021: malformed/incomplete ANSWER line; 1,586 output tokens
+  AX_102_0023: malformed/incomplete ANSWER line; 4,760 output tokens
+  AX_102_0029: malformed/incomplete ANSWER line; 2,257 output tokens
+  AX_102_0030: malformed/incomplete ANSWER line; 2,175 output tokens
+  AX_102_0039: malformed/incomplete ANSWER line; 10,294 output tokens
+
+Accuracy by variant:
+  half_hour_all: N/A (0 problems)
+  two_meetings: 50.0% (4 problems)
+  three_meetings: 47.2% (36 problems)
+
+Accuracy by n_people:
+  8-9: 64.3% (14 problems)
+  10-11: 44.4% (18 problems)
+  12-12: 25.0% (8 problems)
+
+Accuracy by n_extra:
+  12-14: 46.2% (13 problems)
+  15-17: 38.9% (18 problems)
+  18-20: 66.7% (9 problems)
+
+Accuracy by time_zones:
+  False: 57.1% (14 problems)
+  True: 42.3% (26 problems)
+
+Accuracy by negation:
+  False: 45.0% (20 problems)
+  True: 50.0% (20 problems)
+
+Accuracy by ground truth:
+  feasible: 66.7% (27 problems)
+  no solution: 7.7% (13 problems)
+
+Wrong problems: 21
+  AX_102_0004: ANSWER: M1=08:30, M2=10:30, M3=13:30 | ground truth: one valid schedule: M1=09:00, M2=11:00, M3=13:30
+  AX_102_0005: ANSWER: M1=08:00, M2=10:30, M3=13:00 | ground truth: none (no feasible schedule)
+  AX_102_0006: ANSWER: M1=06:30, M2=08:30, M3=11:00 | ground truth: none (no feasible schedule)
+  AX_102_0007: ANSWER: M1=08:30, M2=10:00, M3=12:30 | ground truth: none (no feasible schedule)
+  AX_102_0009: ANSWER: M1=08:00, M2=10:30, M3=12:30 | ground truth: one valid schedule: M1=08:00, M2=10:30, M3=14:30
+  AX_102_0013: ANSWER: M1=07:30, M2=10:00, M3=11:30 | ground truth: none (no feasible schedule)
+  AX_102_0014: ANSWER: M1=09:00, M2=11:30, M3=14:00 | ground truth: one valid schedule: M1=08:00, M2=11:00, M3=14:30
+  AX_102_0015: ANSWER: M1=08:00, M2=12:00 | ground truth: one valid schedule: M1=08:00, M2=12:00, M3=14:00
+  AX_102_0016: ANSWER: M1=10:00, M2=12:30 | ground truth: one valid schedule: M1=07:00, M2=11:00
+  AX_102_0021: ANSWER: M1=10:30, M2=13:00 | ground truth: none (no feasible schedule)
+  AX_102_0023: ANSWER: M1=06:30, M2=09:00 | ground truth: one valid schedule: M1=06:30, M2=09:00, M3=12:00
+  AX_102_0024: ANSWER: M1=09:30, M2=11:30, M3=13:30 | ground truth: none (no feasible schedule)
+  AX_102_0026: ANSWER: M1=08:00, M2=12:00, M3=13:30 | ground truth: none (no feasible schedule)
+  AX_102_0027: ANSWER: M1=07:30, M2=10:00, M3=13:00 | ground truth: none (no feasible schedule)
+  AX_102_0029: ANSWER: M1=09:00, M2=10:30 | ground truth: one valid schedule: M1=08:00, M2=09:30, M3=11:00
+  AX_102_0030: ANSWER: M1=07:30, M2=10:30 | ground truth: none (no feasible schedule)
+  AX_102_0031: ANSWER: M1=08:00, M2=09:30 | ground truth: none (no feasible schedule)
+  AX_102_0032: ANSWER: M1=08:00, M2=11:00, M3=13:00 | ground truth: one valid schedule: M1=08:00, M2=10:00, M3=12:00
+  AX_102_0033: ANSWER: M1=07:00, M2=09:30, M3=12:30 | ground truth: none (no feasible schedule)
+  AX_102_0034: ANSWER: M1=08:00, M2=09:30, M3=12:30 | ground truth: one valid schedule: M1=08:00, M2=09:30, M3=13:00
+  AX_102_0039: ANSWER: M1=07:00, M2=10:00 | ground truth: none (no feasible schedule)
+
+Usage totals from the llm.py cost log:
+  Tokens: 119259
+  Estimated cost: $0.22338710 USD
+  Matching usage events: 40 (expected prompts: 40; token totals recorded: 40; cost totals recorded: 40)
+
+
+Handcrafted scheduling stress checks
+Each prompt was sent as an independent, stateless request.
+Problems: 3
+Correct: 2/3
+UNPARSEABLE (no ANSWER line): 0
+Answer-key note: Prompt 3's supplied >=9 minimum is too high; one added room of capacity 8 suffices (or a listed Large room, capacity 12, if rentals must use the listed classes).
+
+HAND_01_TIMEZONES: CORRECT
+  Model: ANSWER: 14:30-15:45 UTC
+  Expected: 14:30-15:45 UTC
+HAND_02_SLOT_CSP: CORRECT
+  Model: ANSWER: M1, M5, M2, M4, M3, M6
+  Expected: M1, M5, M2, M4, M3, M6
+HAND_03_ROOM_CAPACITY: WRONG
+  Model: ANSWER: extra_rooms=1, minimum_capacity=9, listed_class=Large Room
+  Expected: 1 extra room with capacity 8; Large (12) if restricted to the listed room classes
+
+Usage totals from the llm.py cost log:
+  Tokens: 8842
+  Estimated cost: $0.02001940 USD
+
+
+Handcrafted scheduling stress checks
+Each prompt was sent as an independent, stateless request.
+Problems: 3
+Correct: 2/3
+UNPARSEABLE (no ANSWER line): 0
+Answer-key note: Prompt 3's supplied >=9 minimum is too high; one added room of capacity 8 suffices: put C there and F in the existing Large room. If rentals must use only the listed room classes, the smallest adequate class is Large (capacity 12).
+
+HAND_01_TIMEZONES: CORRECT
+  Model: ANSWER: 14:30-15:45 UTC
+  Expected: 14:30-15:45 UTC
+HAND_02_SLOT_CSP: CORRECT
+  Model: ANSWER: M1, M5, M2, M4, M3, M6
+  Expected: M1, M5, M2, M4, M3, M6
+HAND_03_ROOM_CAPACITY: WRONG
+  Model: ANSWER: extra_rooms=1, minimum_capacity=9, listed_class=Large Room
+  Expected: 1 extra room with capacity 8; Large (12) if restricted to the listed room classes
+
+Usage totals from the llm.py cost log:
+  Tokens: 8842
+  Estimated cost: $0.02001940 USD

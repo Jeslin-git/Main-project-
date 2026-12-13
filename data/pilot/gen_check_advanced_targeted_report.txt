@@ -1,0 +1,54 @@
+Generated scheduling difficulty check (advanced targeted mode)
+Model: gemini-3.5-flash-lite
+Problems: 40
+Overall accuracy: 62.5% (25/40)
+UNPARSEABLE answers: 2/40
+
+Accuracy by variant:
+  half_hour_all: 100.0% (4 problems)
+  two_meetings: 62.5% (8 problems)
+  three_meetings: 57.1% (28 problems)
+
+Accuracy by n_people:
+  8-9: 60.0% (15 problems)
+  10-11: 73.3% (15 problems)
+  12-12: 50.0% (10 problems)
+
+Accuracy by n_extra:
+  12-14: 70.0% (10 problems)
+  15-17: 60.0% (10 problems)
+  18-20: 60.0% (20 problems)
+
+Accuracy by time_zones:
+  False: 60.9% (23 problems)
+  True: 64.7% (17 problems)
+
+Accuracy by negation:
+  False: 55.0% (20 problems)
+  True: 70.0% (20 problems)
+
+Accuracy by ground truth:
+  feasible: 90.5% (21 problems)
+  no solution: 31.6% (19 problems)
+
+Wrong problems: 15
+  AX_101_0001: ANSWER: M1=08:30, M2=10:30 | ground truth: none (no feasible schedule)
+  AX_101_0002: ANSWER: M1=07:30, M2=11:30 | ground truth: none (no feasible schedule)
+  AX_101_0008: ANSWER: M1=07:30, M2=09:00, M3=11:30 | ground truth: none (no feasible schedule)
+  AX_101_0009: ANSWER: M1=08:30, M2=11:00, M3=12:30 | ground truth: none (no feasible schedule)
+  AX_101_0013: ANSWER: M1=09:30, M2=11:30, M3=13:00 | ground truth: none (no feasible schedule)
+  AX_101_0014: ANSWER: M1=09:00, M2=11:30 | ground truth: none (no feasible schedule)
+  AX_101_0015: ANSWER: M1=09:00, M2=10:30 | ground truth: one valid schedule: M1=08:00, M2=10:30, M3=12:30
+  AX_101_0018: ANSWER: M1=08:00, M2=12:30, M3=14:00 | ground truth: none (no feasible schedule)
+  AX_101_0019: ANSWER: M1=08:00, M2=11:30 | ground truth: none (no feasible schedule)
+  AX_101_0028: ANSWER: M1=09:00, M2=11:30, M3=14:00 | ground truth: none (no feasible schedule)
+  AX_101_0033: ANSWER: M1=09:00, M2=11:30, M3=13:30 | ground truth: one valid schedule: M1=07:00, M2=09:30, M3=13:00
+  AX_101_0035: ANSWER: M1=09:00, M2=10:30, M3=12:30 | ground truth: none (no feasible schedule)
+  AX_101_0036: ANSWER: M1=08:00, M2=11:30, M3=14:00 | ground truth: none (no feasible schedule)
+  AX_101_0038: ANSWER: M1=07:30, M2=09:30, M3=14:00 | ground truth: none (no feasible schedule)
+  AX_101_0039: ANSWER: M1=10:00, M2=12:00, M3=14:00 | ground truth: none (no feasible schedule)
+
+Usage totals from the llm.py cost log:
+  Tokens: 115972
+  Estimated cost: $0.21820560 USD
+  Matching usage events: 40 (expected prompts: 40; token totals recorded: 40; cost totals recorded: 40)

@@ -1,0 +1,20 @@
+Handcrafted scheduling stress checks
+Each prompt was sent as an independent, stateless request.
+Problems: 3
+Correct: 2/3
+UNPARSEABLE (no ANSWER line): 0
+Answer-key note: Prompt 3's supplied >=9 minimum is too high; one added room of capacity 8 suffices: put C there and F in the existing Large room. If rentals must use only the listed room classes, the smallest adequate class is Large (capacity 12).
+
+HAND_01_TIMEZONES: CORRECT
+  Model: ANSWER: 14:30-15:45 UTC
+  Expected: 14:30-15:45 UTC
+HAND_02_SLOT_CSP: CORRECT
+  Model: ANSWER: M1, M5, M2, M4, M3, M6
+  Expected: M1, M5, M2, M4, M3, M6
+HAND_03_ROOM_CAPACITY: WRONG
+  Model: ANSWER: extra_rooms=1, minimum_capacity=9, listed_class=Large Room
+  Expected: 1 extra room with capacity 8; Large (12) if restricted to the listed room classes
+
+Usage totals from the llm.py cost log:
+  Tokens: 8842
+  Estimated cost: $0.02001940 USD

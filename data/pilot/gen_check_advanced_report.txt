@@ -1,0 +1,49 @@
+Generated scheduling difficulty check (advanced mixed mode)
+Model: gemini-3.5-flash-lite
+Problems: 40
+Overall accuracy: 77.5% (31/40)
+UNPARSEABLE answers: 3/40
+All three have an ANSWER line but omit M3; none is visibly truncated. The answer-format example was later corrected to list every scheduled meeting.
+
+Accuracy by variant:
+  half_hour_all: 100.0% (20 problems)
+  two_meetings: 70.0% (10 problems)
+  three_meetings: 40.0% (10 problems)
+
+Accuracy by n_people:
+  8-9: 68.4% (19 problems)
+  10-11: 81.2% (16 problems)
+  12-12: 100.0% (5 problems)
+
+Accuracy by n_extra:
+  12-14: 54.5% (11 problems)
+  15-17: 100.0% (12 problems)
+  18-20: 76.5% (17 problems)
+
+Accuracy by time_zones:
+  False: 83.3% (24 problems)
+  True: 68.8% (16 problems)
+
+Accuracy by negation:
+  False: 82.4% (17 problems)
+  True: 73.9% (23 problems)
+
+Accuracy by ground truth:
+  feasible: 88.2% (17 problems)
+  no solution: 69.6% (23 problems)
+
+Wrong problems: 9
+  AX_100_0000: ANSWER: M1=09:00, M2=10:30, M3=12:30 | ground truth: none (no feasible schedule)
+  AX_100_0005: ANSWER: M1=08:30, M2=10:00 | ground truth: none (no feasible schedule)
+  AX_100_0010: ANSWER: M1=09:00, M2=10:30 | ground truth: none (no feasible schedule)
+  AX_100_0017: ANSWER: M1=08:30, M2=11:00 | ground truth: none (no feasible schedule)
+  AX_100_0018: ANSWER: M1=06:30, M2=09:00, M3=11:00 | ground truth: one valid schedule: M1=07:00, M2=09:00, M3=11:00
+  AX_100_0019: ANSWER: M1=09:00, M2=11:30 | ground truth: one valid schedule: M1=07:30, M2=11:30, M3=15:00
+  AX_100_0022: ANSWER: M1=07:30, M2=10:00 | ground truth: none (no feasible schedule)
+  AX_100_0023: ANSWER: M1=09:00, M2=12:30 | ground truth: none (no feasible schedule)
+  AX_100_0032: ANSWER: M1=07:00, M2=10:00, M3=12:30 | ground truth: none (no feasible schedule)
+
+Usage totals from the llm.py cost log:
+  Tokens: 92715
+  Estimated cost: $0.16994770 USD
+  Matching usage events: 40 (expected prompts: 40; token totals recorded: 40; cost totals recorded: 40)
